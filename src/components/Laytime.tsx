@@ -86,7 +86,7 @@ export default function Laytime() {
         </div>
       </div>
       <div className="controls">
-        <div className="presets" role="group" aria-label="Example ships">
+        <div className="opts presets" role="group" aria-label="Example ships">
           {PRESETS.map((p) => (
             <button type="button" key={p.name} aria-pressed={JSON.stringify(p.v) === JSON.stringify(v)} onClick={() => setV(p.v)}>{p.name}</button>
           ))}
@@ -96,7 +96,6 @@ export default function Laytime() {
         <Slider id="unload" label="Unloading" max={9} value={v.unload} show={days(v.unload)} onChange={(unload) => set({ unload })} />
         <Slider id="rain" label="Rain delay" max={4} value={v.rain} show={days(v.rain)} onChange={(rain) => set({ rain })} />
         <label className="check"><input type="checkbox" checked={v.rainCounts} onChange={(e) => set({ rainCounts: e.target.checked })} /> The contract counts rain time</label>
-        <p className="note">Allowed time is cargo ÷ 10,000 tonnes a day. Waiting counts at 50%. The formula is the real app’s; the ships and rates are made up.</p>
       </div>
     </div>
   );

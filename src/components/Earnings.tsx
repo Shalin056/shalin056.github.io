@@ -27,18 +27,17 @@ export default function Earnings() {
       <div className="call">
         {over ? (
           <>
-            <h3 ref={headRef} tabIndex={-1}>You got {you} of {calls.length}. The model got {model}.</h3>
+            <h4 ref={headRef} tabIndex={-1}>You got {you} of {calls.length}. The model got {model}.</h4>
             <p>Seven calls is mostly luck. Over all {data.total.toLocaleString('en-US')} calls it was tested on, the model was right {data.modelRight}% of the time. Always guessing “beat” gets {data.alwaysUp}%.</p>
             <p>That small edge is real, and it is what I report.</p>
             <div className="row">
               <button type="button" className="btn" onClick={() => { setGuesses([]); go(0); }}>Play again</button>
-              <a className="btn quiet" href="#earnings">See the project</a>
             </div>
           </>
         ) : (
           <>
             <p className="step">Call {at + 1} of {calls.length}, {c.quarter}</p>
-            <h3 ref={headRef} tabIndex={-1}>{c.name}</h3>
+            <h4 ref={headRef} tabIndex={-1}>{c.name}</h4>
             <p className="soft">{c.about}</p>
             <ul className="said">{c.said.map((s) => <li key={s}>{s}</li>)}</ul>
             {revealed ? (

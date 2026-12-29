@@ -33,9 +33,9 @@ function useEased(target: number[]) {
 }
 
 function reading(mean: number) {
-  if (mean > 0.9) return { text: 'You know this field well. Start with the research.', href: '#autoirt', label: 'See AutoIRT' };
-  if (mean > -0.4) return { text: 'You know your way around data. Start with a model that travelled.', href: '#youtube', label: 'See the YouTube model' };
-  return { text: 'No statistics needed for this one. Try the ship.', href: '#laytime', label: 'Try the Laytime demo' };
+  if (mean > 0.9) return { text: 'You know this field well. Take on my stock model.', href: '#earnings', label: 'Open Earnings Calls' };
+  if (mean > -0.4) return { text: 'You know your way around data. See a model that travelled.', href: '#youtube', label: 'Open YouTube Hits' };
+  return { text: 'No statistics needed for this one. Try the ship.', href: '#laytime', label: 'Open Laytime' };
 }
 
 export default function Quiz() {
@@ -95,7 +95,7 @@ export default function Quiz() {
 
       {done ? (
         <div className="card">
-          <h2 ref={headRef} tabIndex={-1}>{result.text}</h2>
+          <h4 ref={headRef} tabIndex={-1}>{result.text}</h4>
           <p>
             Your estimate is <b>{mean.toFixed(1)} ± {sd.toFixed(1)}</b>, where 0 is average. The curve is still wide because five answers
             isn’t many. My research asks how far machine learning can cut the answers a test needs.
@@ -108,7 +108,7 @@ export default function Quiz() {
       ) : (
         <div className="card">
           <p className="step">Question {answered ? given.length : given.length + 1} of {TOTAL}</p>
-          <h2 ref={headRef} tabIndex={-1}>{q.q}</h2>
+          <h4 ref={headRef} tabIndex={-1}>{q.q}</h4>
           <div className="options">
             {q.options.map((o, i) => (
               <button

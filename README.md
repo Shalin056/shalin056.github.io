@@ -1,14 +1,16 @@
 # Shalin Bhavsar: portfolio
 
-An interactive portfolio where the main projects are small working demos, built with Astro, React and TypeScript.
+An interactive portfolio shaped like a bookshelf. Pick a project and its book opens to a small working demo. Built with Astro, React and TypeScript.
 
-| Demo | What it does | Based on |
+| Book | Demo | Based on |
 |---|---|---|
-| Opening quiz | Estimates the visitor's data knowledge with item response theory | [Autoirt](https://github.com/Shalin056/Autoirt) |
-| Ship's bill | Works out demurrage and despatch live | [Industrial-Training](https://github.com/Shalin056/Industrial-Training) |
-| Stock model | Visitor against the model on seven real earnings calls | [Earning-Intelligence](https://github.com/Shalin056/Earning-Intelligence) |
-| Film picker | Recommendations three ways, for 400 films | [MRS](https://github.com/Shalin056/MRS) |
-| Dataset check | Filters 5,000 Hugging Face datasets by five trust rules | [Datatrust](https://github.com/Shalin056/Datatrust) |
+| AutoIRT | Estimates the visitor's data knowledge with item response theory | [Autoirt](https://github.com/Shalin056/Autoirt) |
+| YouTube Hits | Shows how often the model picks the hit, in six countries | [youtube-engagement-optimizer](https://github.com/Shalin056/youtube-engagement-optimizer) |
+| Earnings Calls | Visitor against the model on seven real earnings calls | [Earning-Intelligence](https://github.com/Shalin056/Earning-Intelligence) |
+| Memoirly | Film recommendations three ways, for 400 films | [MRS](https://github.com/Shalin056/MRS) |
+| DataTrust | Filters 5,000 Hugging Face datasets by five trust rules | [Datatrust](https://github.com/Shalin056/Datatrust) |
+| Swarm Search | A particle swarm against grid search on a map | [HybridSwarm_TextClassification](https://github.com/Shalin056/HybridSwarm_TextClassification) |
+| Laytime | Works out demurrage and despatch live | [Industrial-Training](https://github.com/Shalin056/Industrial-Training) |
 
 ## Run it
 
@@ -24,10 +26,10 @@ npm run build    # static site in dist/
 ## Where things are
 
 - `src/pages/index.astro`: the page
-- `src/components/`: one React component per demo
+- `src/components/`: `Library.tsx` is the shelf and the open book; the rest are one component per demo
 - `src/lib/`: the maths, with tests
-- `src/data/projects.ts`: the project list; add an entry to add a project
-- `src/styles/site.css`: the theme colours are on the first line
+- `src/data/projects.ts`: the books; a new entry also needs its demo listed in `Library.tsx`
+- `src/styles/site.css`: the theme colours are at the top
 - `scripts/layout-audit.js`: checks many screen sizes for overflow, overlap and tiny text
 - `scripts/export_data.py`: rebuilds the demo data from local copies of the project repos
 
@@ -35,6 +37,7 @@ npm run build    # static site in dist/
 
 - The stock, film and dataset demos use exported results. Stock predictions are out of sample: the model had not seen those calls.
 - Earnings-call summaries are written in my own words from the transcripts.
+- YouTube scores are the published test results for each country. The swarm map is a simplified example, not the real tuning run.
 - Quiz difficulties are set by hand, and the ships and rates are made up. The laytime formula is the real app's.
 
 ## Credits

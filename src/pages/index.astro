@@ -1,14 +1,7 @@
 ---
-import '@fontsource-variable/familjen-grotesk';
-import '@fontsource-variable/instrument-sans';
-import '@fontsource-variable/shantell-sans';
+import '@fontsource-variable/lexend';
 import '../styles/site.css';
-import Quiz from '../components/Quiz.tsx';
-import Laytime from '../components/Laytime.tsx';
-import Earnings from '../components/Earnings.tsx';
-import Films from '../components/Films.tsx';
-import Trust from '../components/Trust.tsx';
-import Work from '../components/Work.tsx';
+import Library from '../components/Library.tsx';
 const email = 'mailto:shalin03bhavsar@gmail.com';
 const tools = [
   ['Modeling', 'scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow/Keras, SHAP'],
@@ -24,7 +17,7 @@ const tools = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Shalin Bhavsar, data scientist and ML engineer</title>
-  <meta name="description" content="Data scientist and ML engineer. Try the work: an adaptive quiz, a shipping calculator, and projects shown next to their baselines." />
+  <meta name="description" content="Data scientist and ML engineer. Seven projects on a shelf, each one opening to a demo you can use." />
   <meta property="og:title" content="Shalin Bhavsar, data scientist and ML engineer" />
   <meta property="og:description" content="I build models I can defend. Try them here." />
   <meta name="theme-color" content="#000000" />
@@ -34,52 +27,23 @@ const tools = [
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="name" href="#main">Shalin Bhavsar</a>
-    <nav aria-label="Main"><a href="#demos">Demos</a><a href="#work">Work</a><a href="#about">About</a><a class="btn" href={email}>Email<span>&nbsp;me</span></a></nav>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a class="btn" href={email}>Email<span>&nbsp;me</span></a></nav>
   </header>
   <main id="main">
     <div class="band hero">
-      <div class="intro">
-        <h1>I build models I can defend.</h1>
+      <h1>I build models I can defend.</h1>
+      <div>
         <p class="lead">I’m Shalin, a data scientist and ML engineer with a master’s from Arizona State University. I’m looking for new-grad roles in data science, ML and software engineering.</p>
-        <div class="row"><a class="btn" href="#work">See my work</a><a class="btn quiet" href="https://github.com/Shalin056">GitHub</a><a class="btn quiet" href="https://linkedin.com/in/shalinbhavsar">LinkedIn</a></div>
-        <p class="hand">This page also models you. Answer a question and watch the curve narrow.</p>
+        <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn quiet" href="https://github.com/Shalin056">GitHub</a><a class="btn quiet" href="https://linkedin.com/in/shalinbhavsar">LinkedIn</a></div>
       </div>
-      <Quiz client:load />
-      <p class="foot">Each answer updates an item response theory model, the subject of my research at ASU. Question difficulties are set by hand for this demo. Nothing you answer is stored or sent.</p>
     </div>
-    <nav class="band jump" id="demos" aria-label="Demos">
-      <h2>Four things to try</h2>
-      <a href="#laytime">Settle a ship’s bill</a><a href="#stocks">Out-guess my stock model</a><a href="#films">Find your next film</a><a href="#datasets">Find a dataset you can trust</a>
-    </nav>
-    <section class="band sea-band" id="laytime">
-      <div class="head"><h2>A ship is late. Who pays?</h2><p>A steel company was working this out by hand. I built the app that does it for them. Move the sliders to see how the money changes sides.</p></div>
-      <Laytime client:visible />
-    </section>
-    <section class="band" id="stocks">
-      <div class="head"><h2>Can you out-guess my stock model?</h2><p>Read what managers told investors, then call the next three days. The model made its predictions without having seen these calls.</p></div>
-      <Earnings client:visible />
-      <p class="note">Summaries are mine, from seven S&amp;P 500 calls between 2023 and 2025. For illustration only, not investment advice.</p>
-    </section>
-    <section class="band film-band" id="films">
-      <div class="head"><h2>What should you watch next?</h2><p>These are real suggestions from Memoirly, my recommender trained on 9.3 million ratings. Switch the method and see how the answers change.</p></div>
-      <Films client:visible />
-      <p class="note">Film details and posters come from TMDB, and posters load from its servers. This product uses the TMDB API but is not endorsed or certified by TMDB. Ratings are from MovieLens.</p>
-    </section>
-    <section class="band sea-band" id="datasets">
-      <div class="head"><h2>5,000 datasets. How many would you trust?</h2><p>These are the most downloaded datasets on Hugging Face. Turn on what you’d want before training a model, and watch what’s left.</p></div>
-      <Trust client:visible />
-      <p class="note">Collected by DataTrust on 18 October 2026. The checks are automatic, and passing them is not legal advice.</p>
-    </section>
-    <section class="band" id="work">
-      <div class="head"><h2>Every result, next to what it had to beat</h2><p>A score means little alone, so each project shows its comparison.</p></div>
-      <Work client:visible />
-    </section>
+    <Library client:load />
     <section class="band about" id="about">
       <div>
         <h2>About</h2>
         <p class="lead">I like the part of machine learning that comes after the first good number: checking whether it’s real, explaining why it works, and putting it somewhere people can use it.</p>
         <p>I’m a research assistant at ASU with Dr. Yi Zheng, testing AutoIRT on 5 million real answers. My M.S. is in Data Science, Analytics and Engineering (4.0 GPA). I live in Redmond, Washington.</p>
-        <p>I also draw, in graphite and ink. This site borrows the method: faint grey-blue lines for what’s uncertain, solid cyan for what’s settled. <a href="https://shalin-portfolio.pages.dev">See the drawings</a></p>
+        <p>I also draw, in graphite and ink, which is why there are pencils on the shelf. <a href="https://shalin-portfolio.pages.dev">See the drawings</a></p>
       </div>
       <dl>{tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Certifications</dt><dd>Oracle Cloud Data Science Professional and Generative AI Professional (2025)</dd></div></dl>
     </section>

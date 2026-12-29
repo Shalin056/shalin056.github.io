@@ -68,7 +68,7 @@ export default function Films() {
           </ul>
           {showing && !found.length && <p className="none" role="status">Not in this demo, which holds {pickable.length} well-known films. The full app knows 10,287.</p>}
         </div>
-        <div className="quick" role="group" aria-label="Popular choices">
+        <div className="opts" role="group" aria-label="Popular choices">
           {QUICK.map((t) => pickable.findIndex((f) => f[0] === t)).filter((i) => i >= 0).map((i) => (
             <button type="button" key={i} aria-pressed={film === i} onClick={() => choose(i)}>{data.films[i][0]}</button>
           ))}
@@ -77,8 +77,8 @@ export default function Films() {
       <div className="chosen">
         <Poster key={film} film={data.films[film]} />
         <div>
-          <h3 aria-live="polite">Because you love {data.films[film][0]}</h3>
-          <div className="methods" role="group" aria-label="How to recommend">
+          <h4 aria-live="polite">Because you love {data.films[film][0]}</h4>
+          <div className="opts methods" role="group" aria-label="How to recommend">
             {METHODS.map((m, i) => <button type="button" key={m.name} aria-pressed={method === i} onClick={() => setMethod(i)}>{m.name}</button>)}
           </div>
           <p>{METHODS[method].note}</p>

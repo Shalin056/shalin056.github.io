@@ -10,8 +10,7 @@ async function layoutAudit(sizes) {
     await new Promise((r) => (f.onload = r));
     const d = f.contentDocument, v = f.contentWindow, $$ = (s) => [...d.querySelectorAll(s)];
     d.documentElement.style.scrollBehavior = 'auto';
-    for (const s of ['#laytime', '#stocks', '#films', '#datasets', '#work']) { d.querySelector(s).scrollIntoView(); await wait(250); }
-    for (let i = 0; i < 40 && (!d.querySelector('.recs') || d.querySelector('astro-island[ssr]')); i++) await wait(100);
+    for (let i = 0; i < 60 && d.querySelector('astro-island[ssr]'); i++) await wait(100);
     const issues = new Set();
     const audit = (state) => {
       v.scrollTo(0, 0);
@@ -29,7 +28,7 @@ async function layoutAudit(sizes) {
         const svg = e.ownerSVGElement;
         const size = parseFloat(cs.fontSize) * (svg ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width : 1);
         if (size < 11.5) issues.add(`${state}: tiny ${size.toFixed(1)}px "${label}"`);
-        const box = e.closest('button,.btn,.verdict,.top,.up,.down');
+        const box = e.closest('button,.btn,.verdict,.top,.up,.down,.info');
         for (const r of range.getClientRects()) {
           if (r.width < 1) continue;
           if (r.left < -1 || r.right > W + 1) issues.add(`${state}: off screen "${label}"`);
@@ -41,16 +40,26 @@ async function layoutAudit(sizes) {
       boxes.forEach((a, i) => { for (let j = i + 1; j < boxes.length && boxes[j].t < a.b; j++) { const b = boxes[j]; if (a.n !== b.n && Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.b, b.b) - b.t > 2) issues.add(`${state}: overlap "${a.label}" / "${b.label}"`); } });
       $$('button,input,.btn').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && r.height < 43.5 && e.type !== 'checkbox') issues.add(`${state}: small target "${e.textContent}"`); });
     };
+    const book = async (id) => { d.getElementById(`book-${id}`).click(); await wait(1150); audit(id); };
     audit('start');
     // Every question, every call and every slider extreme, since each has different text.
-    for (let k = 0; k < 5; k++) { $$('.options button')[k % 4].click(); await wait(30); audit(`quiz ${k + 1}`); d.querySelector('.after .btn').click(); await wait(30); }
-    for (let k = 0; k < 7; k++) { $$('.call .btn')[1].click(); await wait(560); audit(`call ${k + 1}`); d.querySelector('.reveal .btn').click(); await wait(30); }
+    for (let k = 0; k < 5; k++) { $$('.options button')[k % 4].click(); await wait(40); audit(`quiz ${k + 1}`); d.querySelector('.after .btn').click(); await wait(40); }
+    audit('quiz end');
+    await book('youtube'); $$('.tube .opts button')[3].click(); await wait(100); audit('youtube Germany');
+    await book('earnings');
+    for (let k = 0; k < 7; k++) { $$('.call .btn')[1].click(); await wait(560); audit(`call ${k + 1}`); d.querySelector('.reveal .btn').click(); await wait(40); }
+    audit('calls end');
+    await book('memoirly');
+    for (let i = 0; i < 40 && !d.querySelector('.recs'); i++) await wait(100);
+    for (const k of [0, 1, 2]) { $$('.methods button')[k].click(); await wait(60); audit(`films ${k + 1}`); }
+    await book('datatrust'); $$('.rules .btn')[0].click(); await wait(400); audit('datatrust all');
+    await book('swarm'); await wait(3600); audit('swarm end');
+    await book('laytime');
     const set = (id, x) => { const e = d.getElementById(id); Object.getOwnPropertyDescriptor(v.HTMLInputElement.prototype, 'value').set.call(e, x); e.dispatchEvent(new v.Event('input', { bubbles: true })); };
-    $$('.rules .btn')[0].click(); $$('.presets button')[2].click(); set('cargo', 80000); set('unload', 9); set('wait', 6); set('rain', 4); await wait(300); audit('max');
-    set('cargo', 10000); set('unload', 0); set('wait', 0); set('rain', 0); $$('.methods button')[1].click(); await wait(300); audit('min');
-    const hidden = d.documentElement.clientHeight - (d.querySelector('.top').getBoundingClientRect().height);
+    d.querySelector('.check input').click(); set('cargo', 80000); set('unload', 9); set('wait', 6); set('rain', 4); await wait(300); audit('laytime max');
+    set('cargo', 10000); set('unload', 0); set('wait', 0); set('rain', 0); await wait(300); audit('laytime min');
     f.remove();
-    return [`${w}x${h}`, [...issues], hidden];
+    return [`${w}x${h}`, [...issues]];
   };
   const out = [];
   for (const s of sizes) out.push(await run(s));
