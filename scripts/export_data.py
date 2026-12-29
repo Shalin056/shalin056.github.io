@@ -18,33 +18,33 @@ PER_LIST = 6      # suggestions shown per method
 # Summaries are written from the call text alone, without looking at the outcome.
 CALLS = {
     ("ALGN", "Q3 2024"): ("Align Technology", "Makes Invisalign teeth aligners", [
-        "Aligner sales fell 5.4% from last quarter, with lower volume and bigger discounts.",
+        "Aligner sales fell 5.4% from the three months before. It sold fewer, at bigger discounts.",
         "A record 236,000 children and teens started treatment.",
-        "It forecasts $995 million to $1,015 million in sales next quarter, plus severance costs."]),
+        "It expects $995 million to $1,015 million in sales over the next three months, plus the cost of laying off staff."]),
     ("AMT", "Q3 2024"): ("American Tower", "Rents out phone towers and data centers", [
-        "Its data centers are on track for a third record year of new leasing.",
-        "Property revenue slipped about 1%, hurt by currency and unpaid bills in Colombia.",
-        "After adjusting for the sale of its India business, it nudged its full-year outlook up."]),
+        "Its data centers are heading for a third record year of new rentals.",
+        "Income from its properties slipped about 1%, hurt by exchange rates and unpaid bills in Colombia.",
+        "Leaving out the business it sold in India, it now expects a slightly better year than before."]),
     ("AZO", "Q1 2025"): ("AutoZone", "Sells car parts", [
-        "Sales grew 2.1%, but earnings per share were flat.",
-        "US stores open over a year grew just 0.3%. Stores abroad grew 13.7% before currency effects.",
-        "It warned that exchange rates could take about $4.90 off full-year earnings per share."]),
-    ("CTSH", "Q1 2025"): ("Cognizant", "IT services and consulting", [
-        "Revenue grew 8.2% before currency effects, beating the top of its own forecast.",
-        "Adjusted earnings per share rose 10%.",
-        "It raised its full-year earnings forecast, mainly thanks to currency and fewer shares."]),
-    ("IBM", "Q1 2025"): ("IBM", "Software, consulting and mainframes", [
-        "Automation software grew 15% and Red Hat grew 13%.",
-        "Consulting revenue was flat.",
-        "It kept its full-year forecast of at least 5% growth, while calling the economy fluid."]),
+        "Sales grew 2.1%, but profit per share didn’t.",
+        "US stores open for over a year sold just 0.3% more. Stores abroad sold 13.7% more, before exchange rates.",
+        "It warned that exchange rates could take about $4.90 off its yearly profit per share."]),
+    ("CTSH", "Q1 2025"): ("Cognizant", "Runs and advises on computer systems for businesses", [
+        "Sales grew 8.2% before exchange rates, better than its own best guess.",
+        "Profit per share rose 10%, leaving out one-time items.",
+        "It now expects more yearly profit per share, mainly thanks to exchange rates and having fewer shares."]),
+    ("IBM", "Q1 2025"): ("IBM", "Business software, advice and very large computers", [
+        "Two of its software businesses grew: automation by 15%, and Red Hat by 13%.",
+        "Sales of business advice didn’t grow.",
+        "It still expects to grow at least 5% this year, but said the economy could change quickly."]),
     ("ON", "Q4 2022"): ("onsemi", "Makes chips for cars and factories", [
-        "Record yearly revenue of $8.3 billion, up 24%. Car chips grew 54% in the quarter.",
-        "Total sales fell 4% from the previous quarter, and industrial sales fell 10%.",
-        "It expects profit margins to shrink next quarter as factories run less full."]),
+        "Record yearly sales of $8.3 billion, up 24%. Sales of car chips grew 54% in the latest three months.",
+        "Total sales fell 4% from the three months before, and sales to factories fell 10%.",
+        "It expects to keep less profit from each sale next, because its own factories are less busy."]),
     ("SOLV", "Q3 2024"): ("Solventum", "Medical supplies, split off from 3M", [
-        "It raised its full-year earnings and cash forecasts.",
+        "It now expects more profit and more cash this year than it did before.",
         "Dental sales fell 3.9%.",
-        "Management said part of the strong quarter was one-time and would reverse."]),
+        "Its leaders said part of the strong result was a one-time boost that would reverse."]),
 }
 
 

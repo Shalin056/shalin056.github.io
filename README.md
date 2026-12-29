@@ -4,13 +4,13 @@ An interactive portfolio shaped like a bookshelf. Pick a project and its book op
 
 | Book | Demo | Based on |
 |---|---|---|
-| AutoIRT | Estimates the visitor's data knowledge with item response theory | [Autoirt](https://github.com/Shalin056/Autoirt) |
+| Exam Questions (AutoIRT) | Estimates the visitor's data knowledge with item response theory | [Autoirt](https://github.com/Shalin056/Autoirt) |
 | YouTube Hits | Shows how often the model picks the hit, in six countries | [youtube-engagement-optimizer](https://github.com/Shalin056/youtube-engagement-optimizer) |
-| Earnings Calls | Visitor against the model on seven real earnings calls | [Earning-Intelligence](https://github.com/Shalin056/Earning-Intelligence) |
-| Memoirly | Film recommendations three ways, for 400 films | [MRS](https://github.com/Shalin056/MRS) |
+| Stock Moves | Visitor against the model on seven real earnings calls | [Earning-Intelligence](https://github.com/Shalin056/Earning-Intelligence) |
+| Movie Picks (Memoirly) | Film recommendations three ways, for 400 films | [MRS](https://github.com/Shalin056/MRS) |
 | DataTrust | Filters 5,000 Hugging Face datasets by five trust rules | [Datatrust](https://github.com/Shalin056/Datatrust) |
 | Swarm Search | A particle swarm against grid search on a map | [HybridSwarm_TextClassification](https://github.com/Shalin056/HybridSwarm_TextClassification) |
-| Laytime | Works out demurrage and despatch live | [Industrial-Training](https://github.com/Shalin056/Industrial-Training) |
+| Late Ships (Laytime) | Works out demurrage and despatch live | [Industrial-Training](https://github.com/Shalin056/Industrial-Training) |
 
 ## Run it
 
@@ -32,6 +32,7 @@ npm run build    # static site in dist/
 - `src/components/`: `Library.tsx` is the shelf and the open book; the rest are one component per demo
 - `src/lib/`: the maths, with tests
 - `src/data/projects.ts`: the books; a new entry also needs its demo listed in `Library.tsx`
+- `src/data/certificates.ts`: certificates, with links to verify them
 - `src/data/stories.ts`: the problem, the work and the lesson for each project
 - `src/data/drawings.ts`: the drawings strip; images are in `public/art/`
 - `src/styles/site.css`: the theme colours are at the top

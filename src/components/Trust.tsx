@@ -4,11 +4,11 @@ import { DOTS, dotRank, litDots } from '../lib/demos.ts';
 
 // Order matches the bit order in scripts/export_data.py.
 const RULES = [
-  { name: 'It is really a dataset', note: 'Not file storage or a model dump' },
-  { name: 'It has a README', note: 'Someone wrote down what it is' },
-  { name: 'It states a license', note: 'So you know if you may use it' },
-  { name: 'It says where the data came from', note: 'Has a section on sources' },
-  { name: 'It admits its limits', note: 'Has a section on limitations or bias' },
+  { name: 'It is really a dataset', note: 'Not just stored files, or a copy of an AI program' },
+  { name: 'It has a description', note: 'Someone wrote down what it is' },
+  { name: 'It says who may use it', note: 'This permission is called a license' },
+  { name: 'It says where the data came from', note: 'It names its sources' },
+  { name: 'It admits its limits', note: 'It says what is missing or unfair in the data' },
 ];
 const cols = 25, dots = Array.from({ length: DOTS }, (_, i) => i);
 
@@ -28,7 +28,7 @@ export default function Trust() {
           ))}
         </div>
         <div className="row">
-          <button type="button" className="btn" onClick={() => setMask(31)} disabled={mask === 31}>Turn all on</button>
+          <button type="button" className="btn" onClick={() => setMask(31)} disabled={mask === 31}>Switch all on</button>
           <button type="button" className="btn quiet" onClick={() => setMask(0)} disabled={!mask}>Clear</button>
         </div>
       </div>

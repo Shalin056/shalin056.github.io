@@ -28,32 +28,32 @@ export default function Earnings() {
         {over ? (
           <>
             <h4 ref={headRef} tabIndex={-1}>You got {you} of {calls.length}. The model got {model}.</h4>
-            <p>Seven calls is mostly luck. Over all {data.total.toLocaleString('en-US')} calls it was tested on, the model was right {data.modelRight}% of the time. Always guessing “beat” gets {data.alwaysUp}%.</p>
-            <p>That small edge is real, and it is what I report.</p>
+            <p>With only seven, luck decides most of it. Over all {data.total.toLocaleString('en-US')} calls I tested, the model was right {data.modelRight}% of the time. Always guessing “better” gets {data.alwaysUp}%.</p>
+            <p>The edge is small but real, and I’d rather tell you that than oversell it.</p>
             <div className="row">
               <button type="button" className="btn" onClick={() => { setGuesses([]); go(0); }}>Play again</button>
             </div>
           </>
         ) : (
           <>
-            <p className="step">Call {at + 1} of {calls.length}, {c.quarter}</p>
+            <p className="step">Company {at + 1} of {calls.length}, {new Date(c.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
             <h4 ref={headRef} tabIndex={-1}>{c.name}</h4>
             <p className="soft">{c.about}</p>
             <ul className="said">{c.said.map((s) => <li key={s}>{s}</li>)}</ul>
             {revealed ? (
               <div className="reveal">
                 <p aria-live="polite">
-                  <b>{c.name} {beat(c) ? 'beat' : 'fell behind'} the market: {signed(c.move)}.</b>{' '}
-                  You were {guesses[at] === beat(c) ? 'right' : 'wrong'}. The model said “{modelSays(c) ? 'beat' : 'fell behind'}” with {Math.round(Math.max(c.p, 1 - c.p) * 100)}% confidence and was {modelSays(c) === beat(c) ? 'right' : 'wrong'}.
+                  <b>{c.name} did {beat(c) ? 'better' : 'worse'} than the market, by {Math.abs(c.move)}%.</b>{' '}
+                  You were {guesses[at] === beat(c) ? 'right' : 'wrong'}. My model said “{modelSays(c) ? 'better' : 'worse'}”, was {Math.round(Math.max(c.p, 1 - c.p) * 100)}% sure, and was {modelSays(c) === beat(c) ? 'right' : 'wrong'}.
                 </p>
-                <button type="button" ref={nextRef} className="btn" onClick={() => go(at + 1)}>{at + 1 === calls.length ? 'See the score' : 'Next call'}</button>
+                <button type="button" ref={nextRef} className="btn" onClick={() => go(at + 1)}>{at + 1 === calls.length ? 'See the score' : 'Next company'}</button>
               </div>
             ) : (
               <div className="reveal">
-                <p aria-live="polite"><b>Over the next three days, did the stock beat the S&amp;P 500?</b></p>
+                <p aria-live="polite"><b>Over the next three days, did its stock do better or worse than the market?</b></p>
                 <div className="row">
-                  <button type="button" className="btn" onClick={() => setGuesses([...guesses, true])}>It beat it</button>
-                  <button type="button" className="btn quiet" onClick={() => setGuesses([...guesses, false])}>It fell behind</button>
+                  <button type="button" className="btn" onClick={() => setGuesses([...guesses, true])}>Better</button>
+                  <button type="button" className="btn quiet" onClick={() => setGuesses([...guesses, false])}>Worse</button>
                 </div>
               </div>
             )}
@@ -61,7 +61,7 @@ export default function Earnings() {
         )}
       </div>
       <figure className="moves">
-        <figcaption>Stock move against the S&amp;P 500, in %, three days after each call</figcaption>
+        <figcaption>How each stock did against the market after three days, in %</figcaption>
         <div className="cols">
           {calls.map((k, i) => {
             const open = i < guesses.length, h = open ? (Math.abs(k.move) / TOP) * 100 : 0;

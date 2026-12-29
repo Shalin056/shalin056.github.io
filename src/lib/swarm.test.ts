@@ -27,7 +27,7 @@ test('swarm stays on the map, never loses ground and usually finds the target', 
 });
 test('every project has a unique id and complete copy', () => {
   assert.equal(new Set(projects.map((p) => p.id)).size, projects.length);
-  projects.forEach((p) => assert.ok(p.demo.title && p.demo.intro && p.links.length));
+  projects.forEach((p) => assert.ok(p.demo.title && p.demo.intro && p.engineers && p.links.length));
 });
 test('every project has a full story, and no story is left over', () => {
   assert.deepEqual(Object.keys(stories).sort(), projects.map((p) => p.id).sort());
@@ -35,6 +35,7 @@ test('every project has a full story, and no story is left over', () => {
 });
 test('US country figures match the project card', () => {
   assert.equal(countries[0].model, 0.718);
+  assert.equal(projects.find((p) => p.id === 'youtube')!.compare![0].value, countries[0].model);
   assert.equal((countries[0].model - countries[0].base).toFixed(3), '0.105');
   countries.forEach((c) => assert.ok(c.model > c.base));
 });

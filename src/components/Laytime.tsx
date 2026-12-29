@@ -43,10 +43,10 @@ export default function Laytime() {
   ];
   const load = v.cargo / 80000;
   const headline = r.kind === 'even' ? 'Exactly on time. Nobody pays.'
-    : r.kind === 'demurrage' ? `The company pays ${money(r.amount)}` : `The company earns ${money(r.amount)}`;
-  const detail = r.kind === 'even' ? 'Time used matches time allowed.'
-    : r.kind === 'demurrage' ? `${days(r.days)} over, at $12,000 a day. This is called demurrage.`
-    : `${days(r.days)} early, at $6,000 a day. This is called despatch.`;
+    : r.kind === 'demurrage' ? `The company pays ${money(r.amount)}` : `The company earns back ${money(r.amount)}`;
+  const detail = r.kind === 'even' ? 'The ship used exactly the days it was allowed.'
+    : r.kind === 'demurrage' ? `${days(r.days)} late, at $12,000 a day.`
+    : `${days(r.days)} early, at $6,000 a day.`;
 
   return (
     <div className="lay">
@@ -91,11 +91,11 @@ export default function Laytime() {
             <button type="button" key={p.name} aria-pressed={JSON.stringify(p.v) === JSON.stringify(v)} onClick={() => setV(p.v)}>{p.name}</button>
           ))}
         </div>
-        <Slider id="cargo" label="Cargo on board" min={10000} max={80000} step={5000} value={v.cargo} show={`${v.cargo.toLocaleString('en-US')} t`} onChange={(cargo) => set({ cargo })} />
-        <Slider id="wait" label="Waiting for a berth" max={6} value={v.wait} show={days(v.wait)} onChange={(wait) => set({ wait })} />
+        <Slider id="cargo" label="Cargo on board" min={10000} max={80000} step={5000} value={v.cargo} show={`${v.cargo.toLocaleString('en-US')} tonnes`} onChange={(cargo) => set({ cargo })} />
+        <Slider id="wait" label="Waiting for space at the dock" max={6} value={v.wait} show={days(v.wait)} onChange={(wait) => set({ wait })} />
         <Slider id="unload" label="Unloading" max={9} value={v.unload} show={days(v.unload)} onChange={(unload) => set({ unload })} />
         <Slider id="rain" label="Rain delay" max={4} value={v.rain} show={days(v.rain)} onChange={(rain) => set({ rain })} />
-        <label className="check"><input type="checkbox" checked={v.rainCounts} onChange={(e) => set({ rainCounts: e.target.checked })} /> The contract counts rain time</label>
+        <label className="check"><input type="checkbox" checked={v.rainCounts} onChange={(e) => set({ rainCounts: e.target.checked })} /> The contract counts rain days too</label>
       </div>
     </div>
   );

@@ -33,9 +33,9 @@ function useEased(target: number[]) {
 }
 
 function reading(mean: number) {
-  if (mean > 0.9) return { text: 'You know this field well. Take on my stock model.', href: '#earnings', label: 'Open Earnings Calls' };
-  if (mean > -0.4) return { text: 'You know your way around data. See a model that travelled.', href: '#youtube', label: 'Open YouTube Hits' };
-  return { text: 'No statistics needed for this one. Try the ship.', href: '#laytime', label: 'Open Laytime' };
+  if (mean > 0.9) return { text: 'You have a sharp eye for data. See if you can beat my stock model.', href: '#earnings', label: 'Open Stock Moves' };
+  if (mean > -0.4) return { text: 'You have a good eye for data. Next, see how AI spots a hit video.', href: '#youtube', label: 'Open YouTube Hits' };
+  return { text: 'That’s fine, these were tricky. Try the late ship next. It’s just sliders.', href: '#laytime', label: 'Open Late Ships' };
 }
 
 export default function Quiz() {
@@ -75,7 +75,7 @@ export default function Quiz() {
 
   return (
     <section className="quiz" aria-label="Five-question adaptive quiz">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Estimated data ability ${mean.toFixed(1)}, give or take ${sd.toFixed(1)}, after ${given.length} answers`}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Estimated eye for data ${mean.toFixed(1)}, give or take ${sd.toFixed(1)}, after ${given.length} answers`}>
         <defs>
           <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
             <path d="M0 0V7" stroke="var(--slate)" strokeWidth="1.6" opacity=".5" />
@@ -91,14 +91,14 @@ export default function Quiz() {
           <circle key={g.index} cx={x(questions[g.index].b)} cy={BASE} r="6" className={g.correct ? 'hit' : 'miss'} />
         ))}
       </svg>
-      <p className="ends"><span>New to data</span><span>Lives in data</span></p>
+      <p className="ends"><span>New to this</span><span>Very sharp</span></p>
 
       {done ? (
         <div className="card">
           <h4 ref={headRef} tabIndex={-1}>{result.text}</h4>
           <p>
-            Your estimate is <b>{mean.toFixed(1)} ± {sd.toFixed(1)}</b>, where 0 is average. The curve is still wide because five answers
-            isn’t many. My research asks how far machine learning can cut the answers a test needs.
+            Your score is about <b>{mean.toFixed(1)}</b>, where 0 is average and most people land between −2 and 2. It could be off by about {sd.toFixed(1)},
+            because five answers only give a rough idea. That is why the curve is still wide.
           </p>
           <div className="row">
             <a className="btn" href={result.href}>{result.label}</a>
@@ -123,7 +123,7 @@ export default function Quiz() {
           <div className="after">
             <p aria-live="polite">{answered ? q.why : ''}</p>
             {answered
-              ? <button type="button" ref={nextRef} className="btn" onClick={next}>{given.length === TOTAL ? 'See my estimate' : 'Next question'}</button>
+              ? <button type="button" ref={nextRef} className="btn" onClick={next}>{given.length === TOTAL ? 'See my score' : 'Next question'}</button>
               : <button type="button" className="btn quiet" onClick={() => answer(null)}>Not sure</button>}
           </div>
         </div>

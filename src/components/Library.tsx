@@ -56,7 +56,7 @@ export default function Library() {
   return (
     <>
       <div className="wall band" id="projects">
-        <p className="hint">Pick a book. It opens to a demo you can use.</p>
+        <p className="hint">Each book is one of my projects. Pick one to see what it does and try it yourself.</p>
         <div className="shelf" role="tablist" aria-label="Projects">
           {projects.map((b, i) => (
             <div className="slot" key={b.id} role="presentation" style={{ '--i': i } as React.CSSProperties}>
@@ -85,7 +85,7 @@ export default function Library() {
               <p className="kind">{p.kind}{p.status && <em>{p.status}</em>}</p>
               <h2>{p.name}</h2>
               <p>{p.text}</p>
-              <p className="tech">{p.tech.join(', ')}</p>
+              <p className="tech">Built with {p.tech.join(', ')}</p>
             </div>
             <div>
               <p className="fig"><strong>{p.figure}</strong>{p.means}</p>
@@ -112,6 +112,7 @@ export default function Library() {
               <section><h4>What I did</h4><ul>{s.did.map((d) => <li key={d}>{d}</li>)}</ul></section>
               <section><h4>What I learned</h4><p>{s.learned}</p><p className="limit"><b>Worth knowing:</b> {s.limit}</p></section>
             </div>
+            <p className="nerd"><b>For engineers:</b> {p.engineers}</p>
           </div>
         </div>
         <div className="turn">
