@@ -62,7 +62,7 @@ import { email, github, linkedin, tools } from '../data/about.ts';
       </div>
     </section>
     <section class="band" id="drawings">
-      <div class="arthead"><h2>Plot twist: I also draw.</h2><p>I taught myself, one page at a time.</p><a class="btn" href={gallery}>Visit my art website</a></div>
+      <div class="arthead" id="sketchbook"><h2>Plot twist: I also draw.</h2><p>I taught myself, one page at a time.</p><a class="btn" href={gallery}>Visit my art website</a></div>
       <ul class="art">
         {drawings.map((d) => (
           <li style={`--r:${(d.w / d.h).toFixed(3)}`}>
