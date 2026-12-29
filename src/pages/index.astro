@@ -42,7 +42,7 @@ import { email, github, linkedin, tools } from '../data/about.ts';
       <dl>{tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>
     <section class="band" id="certificates">
-      <div class="arthead"><h2>Certificates and education</h2><p>{exams.length + courses.length} certificates, plus two degrees and an award.</p></div>
+      <div class="arthead"><h2>Certificates and education</h2><p>{exams.length + courses.length} certificates, two degrees, a gold medal and an award.</p></div>
       <div class="certs">
         {[['Exams I passed', exams], ['Courses I finished', courses]].map(([title, list]) => (
           <div>
@@ -51,10 +51,10 @@ import { email, github, linkedin, tools } from '../data/about.ts';
           </div>
         ))}
         <div>
-          <h3>Degrees and award</h3>
+          <h3>Degrees and awards</h3>
           <ul>
             <li><b>Master’s in Data Science, Analytics and Engineering</b><span>Arizona State University, May 2026</span><p>4.0 GPA, the top grade.</p></li>
-            <li><b>Bachelor’s in Computer Engineering</b><span>Uka Tarsadia University, India, June 2024</span><p>First Class Distinction, with 9.71 out of 10.</p></li>
+            <li><b>Bachelor’s in Computer Engineering</b><span>Uka Tarsadia University, India, June 2024</span><p><strong class="medal">Gold medal for ranking first in my class.</strong> First Class Distinction, with 9.71 out of 10.</p></li>
             <li><b>Top Ranker 2023</b><span>Dewang Mehta Foundation Trust, August 2023</span><p>A Certificate of Excellence, awarded in my third year of computer engineering.</p></li>
           </ul>
         </div>
