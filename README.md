@@ -1,5 +1,7 @@
 # Shalin Bhavsar: portfolio
 
+**Live site: [shalin056.github.io](https://shalin056.github.io)**
+
 An interactive portfolio shaped like a bookshelf. Pick a project and its book opens to a small working demo. Built with Astro, React and TypeScript.
 
 | Book | Demo | Based on |
@@ -14,7 +16,7 @@ An interactive portfolio shaped like a bookshelf. Pick a project and its book op
 
 ## Run it
 
-Needs Node.js 22.18 or newer.
+Needs Node.js 22.23.4 or newer.
 
 ```bash
 npm install
@@ -22,6 +24,8 @@ npm run dev      # http://localhost:4321
 npm test         # logic and data checks
 npm run build    # static site in dist/
 ```
+
+Every change to `main` is tested, built and published by GitHub (`.github/workflows/site.yml`).
 
 ## Where things are
 
