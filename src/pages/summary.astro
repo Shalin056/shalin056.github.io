@@ -7,9 +7,9 @@ import { email, github, linkedin, resume, tools } from '../data/about.ts';
 const hasResume = existsSync(`public/${resume}`);
 // Written for a reader with no technical background: what it is, why it matters, then the number.
 const results = [
-  { id: 'youtube', hue: 'red', title: 'Spotting hit videos before they’re posted', text: 'I show my model two YouTube videos that trended. It has to pick the bigger hit without seeing any view counts.', figure: '72 out of 100', what: 'times it picks the right one. Guessing gets 50.', tech: 'XGBoost, SHAP, FastAPI' },
-  { id: 'laytime', hue: 'orange', title: 'Working out who pays when a ship is late', text: 'When a ship stays too long in port, someone owes money. A steel company worked that out by hand, so I built a web app that does it.', figure: '30% less time', what: 'spent on each calculation.', tech: 'React, Django REST, PostgreSQL' },
-  { id: 'autoirt', hue: 'yellow', title: 'Teaching AI to judge how hard a test question is', text: 'Online exams need this to score people fairly. I found the step where the AI’s estimates went wrong, and corrected it.', figure: '35–40% less error', what: 'when tested on simulated exams.', tech: 'Python, SciPy, AutoGluon' },
+  { id: 'youtube', hue: 'red', title: 'I built an AI that spots hit videos early', text: 'YouTubers only find out if a video worked after they post it. My AI judges it beforehand, from the topic, the timing and how the channel’s earlier videos did.', figure: '72 out of 100', what: 'Shown two videos, it picks the bigger hit 72 times. Guessing gets 50.', tech: 'XGBoost, SHAP, FastAPI', go: 'See it pick the hits' },
+  { id: 'laytime', hue: 'orange', title: 'I built an app that settles the bill for late ships', text: 'A cargo ship that stays too long in port costs its customer extra. A steel company worked out each bill by hand. My app does the math and sends it for approval.', figure: '30% less time', what: 'Staff spend almost a third less time on these calculations.', tech: 'React, Django REST, PostgreSQL', go: 'Try it with a ship' },
+  { id: 'autoirt', hue: 'yellow', title: 'I found out why an exam AI was getting it wrong', text: 'To score people fairly, online exams must know how hard each question is. An AI method’s estimates were off. I traced the problem to one step and corrected it.', figure: '35–40% less error', what: 'The AI’s estimates came much closer to the truth across 100 simulated exams.', tech: 'Python, SciPy, AutoGluon', go: 'Take a smart quiz' },
 ];
 ---
 <!doctype html>
@@ -52,7 +52,7 @@ const results = [
             <p>{r.text}</p>
             <p class="fig"><strong>{r.figure}</strong>{r.what}</p>
             <p class="tech">Built with {r.tech}</p>
-            <span class="go">Try the demo</span>
+            <span class="go">{r.go}</span>
           </a>
         ))}
       </div>
