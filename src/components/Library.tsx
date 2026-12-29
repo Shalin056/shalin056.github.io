@@ -8,8 +8,12 @@ import Films from './Films.tsx';
 import Trust from './Trust.tsx';
 import Swarm from './Swarm.tsx';
 import Laytime from './Laytime.tsx';
+import Sketchbook from './Sketchbook.tsx';
 
 const demos: Record<string, ComponentType> = { autoirt: Quiz, youtube: Youtube, earnings: Earnings, memoirly: Films, datatrust: Trust, swarm: Swarm, laytime: Laytime };
+// The pencil cup sits after the last book and opens like one.
+const CUP = projects.length;
+const ids = [...projects.map((p) => p.id), 'sketchbook'];
 
 export default function Library() {
   const [at, setAt] = useState(0);
@@ -19,17 +23,18 @@ export default function Library() {
   const shown = useRef(0);
   const story = useRef<HTMLHeadingElement>(null);
   const books = useRef<(HTMLButtonElement | null)[]>([]);
-  const p = projects[at], Demo = demos[p.id], s = stories[p.id];
+  const art = at === CUP;
+  const p = projects[art ? 0 : at], Demo = demos[p.id], s = stories[p.id];
   const readStory = () => { story.current?.scrollIntoView({ block: 'start' }); story.current?.focus({ preventScroll: true }); };
 
   const open = (i: number, record = true) => {
-    if (record) history.pushState(null, '', `#${projects[i].id}`);
+    if (record) history.pushState(null, '', `#${ids[i]}`);
     if (i === shown.current) return;
     shown.current = i; setAt(i); setTurns((n) => n + 1); setCover(true);
   };
   useEffect(() => {
     const follow = () => {
-      const i = projects.findIndex((q) => `#${q.id}` === location.hash);
+      const i = ids.findIndex((id) => `#${id}` === location.hash);
       if (i >= 0) open(i, false);
     };
     // Back to the plain address means back to the first book.
@@ -46,18 +51,18 @@ export default function Library() {
   }, [turns]);
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
-    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: projects.length - 1 }[e.key];
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: CUP }[e.key];
     if (to === undefined) return;
     e.preventDefault();
-    books.current[(to + projects.length) % projects.length]?.focus();
+    books.current[(to + ids.length) % ids.length]?.focus();
   };
-  const next = (at + 1) % projects.length;
+  const next = (at + 1) % ids.length;
 
   return (
     <>
       <div className="wall band" id="projects">
         <p className="hint">Pick a book to see what it does and try it yourself.</p>
-        <div className="shelf" role="tablist" aria-label="Projects">
+        <div className="shelf" role="tablist" aria-label="Projects and drawings">
           {projects.map((b, i) => (
             <div className="slot" key={b.id} role="presentation" style={{ '--i': i } as React.CSSProperties}>
               <button type="button" role="tab" id={`book-${b.id}`} aria-selected={i === at} aria-controls="open-book" tabIndex={i === at ? 0 : -1}
@@ -67,19 +72,26 @@ export default function Library() {
               </button>
             </div>
           ))}
-          <div className="slot cup" role="presentation" style={{ '--i': 7 } as React.CSSProperties}>
-            <svg viewBox="0 0 90 150" aria-hidden="true">
-              <g transform="rotate(-9 34 90)"><path d="M28 24h11v86H28z" fill="var(--yellow)" /><path d="M28 24l5.5-15L39 24z" fill="#fff" /></g>
-              <g transform="rotate(4 46 90)"><path d="M41 14h11v96H41z" fill="var(--red)" /><path d="M41 14l5.5-13L52 14z" fill="#fff" /></g>
-              <g transform="rotate(15 58 90)"><path d="M53 34h10v76H53z" fill="var(--pale)" /><path d="M53 34l5-13 5 13z" fill="#fff" /></g>
-              <path d="M16 82h58l-5 68H21z" fill="var(--steel)" /><path d="M56 82h18l-5 68H54z" fill="#0003" />
-            </svg>
+          <div className="slot" role="presentation">
+            <button type="button" role="tab" id="book-sketchbook" aria-selected={art} aria-controls="open-book" tabIndex={art ? 0 : -1}
+              ref={(el) => { books.current[CUP] = el; }} className="cup" onClick={() => !art && open(CUP)} onKeyDown={(e) => onKey(e, CUP)}>
+              <span>My art</span>
+              <svg viewBox="0 0 90 150" aria-hidden="true">
+                <g className="pencils">
+                <g transform="rotate(-9 34 90)"><path d="M28 24h11v86H28z" fill="var(--yellow)" /><path d="M28 24l5.5-15L39 24z" fill="#fff" /></g>
+                <g transform="rotate(4 46 90)"><path d="M41 14h11v96H41z" fill="var(--red)" /><path d="M41 14l5.5-13L52 14z" fill="#fff" /></g>
+                <g transform="rotate(15 58 90)"><path d="M53 34h10v76H53z" fill="var(--pale)" /><path d="M53 34l5-13 5 13z" fill="#fff" /></g>
+                </g>
+                <path d="M16 82h58l-5 68H21z" fill="var(--steel)" /><path d="M56 82h18l-5 68H54z" fill="#0003" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
       <div className="band reading">
-        <div className="open" id="open-book" role="tabpanel" aria-labelledby={`book-${p.id}`} ref={page} data-hue={p.hue} data-turned={turns > 0}>
-          {cover && <div key={turns} className={`cover ${p.cover}`} aria-hidden="true" onAnimationEnd={() => setCover(false)}><span>{p.spine}</span></div>}
+        <div className="open" id="open-book" role="tabpanel" aria-labelledby={`book-${ids[at]}`} ref={page} data-hue={art ? 'orange' : p.hue} data-turned={turns > 0}>
+          {cover && <div key={turns} className={`cover ${art ? 'white' : p.cover}`} aria-hidden="true" onAnimationEnd={() => setCover(false)}><span>{art ? 'My sketchbook' : p.spine}</span></div>}
+          {art ? <Sketchbook /> : <>
           <div className="info" key={`i${turns}`}>
             <div>
               <p className="kind">{p.kind}{p.status && <em>{p.status}</em>}</p>
@@ -114,10 +126,11 @@ export default function Library() {
             </div>
             <p className="nerd"><b>For engineers:</b> {p.engineers}</p>
           </div>
+          </>}
         </div>
         <div className="turn">
           <a href="#projects">Back to the shelf</a>
-          <button type="button" className="btn quiet" onClick={() => open(next)}>Next book: {projects[next].spine}</button>
+          <button type="button" className="btn quiet" onClick={() => open(next)}>{next === CUP ? 'Next: my sketchbook' : `Next book: ${projects[next].spine}`}</button>
         </div>
       </div>
     </>
