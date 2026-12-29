@@ -40,7 +40,7 @@ async function layoutAudit(sizes) {
       boxes.forEach((a, i) => { for (let j = i + 1; j < boxes.length && boxes[j].t < a.b; j++) { const b = boxes[j]; if (a.n !== b.n && Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.b, b.b) - b.t > 2) issues.add(`${state}: overlap "${a.label}" / "${b.label}"`); } });
       $$('button,input,.btn').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && r.height < 43.5 && e.type !== 'checkbox') issues.add(`${state}: small target "${e.textContent}"`); });
     };
-    const book = async (id) => { d.getElementById(`book-${id}`).click(); await wait(1150); audit(id); };
+    const book = async (id) => { d.getElementById(`book-${id}`).click(); await wait(300); for (let i = 0; i < 100 && d.querySelector('.cover'); i++) await wait(50); await wait(500); audit(id); };
     audit('start');
     // Every question, every call and every slider extreme, since each has different text.
     for (let k = 0; k < 5; k++) { $$('.options button')[k % 4].click(); await wait(40); audit(`quiz ${k + 1}`); d.querySelector('.after .btn').click(); await wait(40); }

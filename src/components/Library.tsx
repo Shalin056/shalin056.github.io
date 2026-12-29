@@ -16,6 +16,7 @@ export default function Library() {
   const [turns, setTurns] = useState(0); // 0 until the visitor picks a book, so nothing animates on load
   const [cover, setCover] = useState(false);
   const page = useRef<HTMLDivElement>(null);
+  const shown = useRef(0);
   const story = useRef<HTMLHeadingElement>(null);
   const books = useRef<(HTMLButtonElement | null)[]>([]);
   const p = projects[at], Demo = demos[p.id], s = stories[p.id];
@@ -23,16 +24,19 @@ export default function Library() {
 
   const open = (i: number, record = true) => {
     if (record) history.pushState(null, '', `#${projects[i].id}`);
-    setAt(i); setTurns((n) => n + 1); setCover(true);
+    if (i === shown.current) return;
+    shown.current = i; setAt(i); setTurns((n) => n + 1); setCover(true);
   };
   useEffect(() => {
     const follow = () => {
       const i = projects.findIndex((q) => `#${q.id}` === location.hash);
       if (i >= 0) open(i, false);
     };
+    // Back to the plain address means back to the first book.
+    const back = () => (location.hash ? follow() : open(0, false));
     follow();
-    window.addEventListener('popstate', follow);
-    return () => window.removeEventListener('popstate', follow);
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
   }, []);
   useEffect(() => {
     if (!turns || !page.current) return;
@@ -56,7 +60,7 @@ export default function Library() {
         <div className="shelf" role="tablist" aria-label="Projects">
           {projects.map((b, i) => (
             <div className="slot" key={b.id} role="presentation" style={{ '--i': i } as React.CSSProperties}>
-              <button type="button" role="tab" id={`book-${b.id}`} aria-selected={i === at} aria-controls="open-book" aria-label={b.name} tabIndex={i === at ? 0 : -1}
+              <button type="button" role="tab" id={`book-${b.id}`} aria-selected={i === at} aria-controls="open-book" tabIndex={i === at ? 0 : -1}
                 ref={(el) => { books.current[i] = el; }} className={`book ${b.cover}`} style={{ height: `${b.tall}%` }}
                 onClick={() => i !== at && open(i)} onKeyDown={(e) => onKey(e, i)}>
                 <span>{b.spine}</span>

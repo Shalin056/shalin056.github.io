@@ -50,7 +50,7 @@ export default function Earnings() {
               </div>
             ) : (
               <div className="reveal">
-                <p><b>Over the next three days, did the stock beat the S&amp;P 500?</b></p>
+                <p aria-live="polite"><b>Over the next three days, did the stock beat the S&amp;P 500?</b></p>
                 <div className="row">
                   <button type="button" className="btn" onClick={() => setGuesses([...guesses, true])}>It beat it</button>
                   <button type="button" className="btn quiet" onClick={() => setGuesses([...guesses, false])}>It fell behind</button>
