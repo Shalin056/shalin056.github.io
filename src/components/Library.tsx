@@ -56,7 +56,7 @@ export default function Library() {
   return (
     <>
       <div className="wall band" id="projects">
-        <p className="hint">Each book is one of my projects. Pick one to see what it does and try it yourself.</p>
+        <p className="hint">Pick a book to see what it does and try it yourself.</p>
         <div className="shelf" role="tablist" aria-label="Projects">
           {projects.map((b, i) => (
             <div className="slot" key={b.id} role="presentation" style={{ '--i': i } as React.CSSProperties}>
