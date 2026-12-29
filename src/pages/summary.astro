@@ -4,10 +4,11 @@ import '@fontsource-variable/lexend';
 import '../styles/site.css';
 import { email, github, linkedin, resume, tools } from '../data/about.ts';
 const hasResume = existsSync(`public/${resume}`);
+// Written for a reader with no technical background: what it is, why it matters, then the number.
 const results = [
-  { id: 'autoirt', hue: 'yellow', figure: '35–40%', what: 'less error', text: 'Research on a method that estimates how hard test questions are. I traced its bias to one step.', tech: 'Python, SciPy, AutoGluon' },
-  { id: 'youtube', hue: 'red', figure: '5 of 5', what: 'new countries', text: 'Predicts which trending videos become hits. It beat the baseline in every country, with nothing re-tuned.', tech: 'XGBoost, SHAP, FastAPI' },
-  { id: 'laytime', hue: 'orange', figure: '30%', what: 'less manual work', text: 'A web app for a steel company that works out who pays when a ship is late.', tech: 'React, Django REST, PostgreSQL' },
+  { id: 'youtube', hue: 'red', title: 'Spotting hit videos before they’re posted', text: 'I show my model two YouTube videos that trended. It has to pick the bigger hit without seeing any view counts.', figure: '72 out of 100', what: 'times it picks the right one. Guessing gets 50.', tech: 'XGBoost, SHAP, FastAPI' },
+  { id: 'laytime', hue: 'orange', title: 'Working out who pays when a ship is late', text: 'When a ship stays too long in port, someone owes money. A steel company worked that out by hand, so I built a web app that does it.', figure: '30% less time', what: 'spent on each calculation.', tech: 'React, Django REST, PostgreSQL' },
+  { id: 'autoirt', hue: 'yellow', title: 'Teaching AI to judge how hard a test question is', text: 'Online exams need this to score people fairly. I found the step where the AI’s estimates went wrong, and corrected it.', figure: '35–40% less error', what: 'when tested on simulated exams.', tech: 'Python, SciPy, AutoGluon' },
 ];
 ---
 <!doctype html>
@@ -16,9 +17,9 @@ const results = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Shalin Bhavsar in 60 seconds</title>
-  <meta name="description" content="Data scientist and ML engineer looking for new-grad roles: best results, experience, education and tools on one page." />
+  <meta name="description" content="Data scientist and ML engineer looking for new-grad roles: best work, experience, education and tools on one page." />
   <meta property="og:title" content="Shalin Bhavsar in 60 seconds" />
-  <meta property="og:description" content="Best results, experience, education and tools on one page." />
+  <meta property="og:description" content="Best work, experience, education and tools on one page." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
@@ -42,13 +43,14 @@ const results = [
       <p class="paper">shalin03bhavsar@gmail.com, linkedin.com/in/shalinbhavsar, github.com/Shalin056</p>
     </div>
     <section>
-      <h2>Best results</h2>
+      <h2>My best work</h2>
       <div class="best">
         {results.map((r) => (
           <a href={`/#${r.id}`} data-hue={r.hue}>
-            <p class="fig"><strong>{r.figure}</strong>{r.what}</p>
+            <h3>{r.title}</h3>
             <p>{r.text}</p>
-            <p class="tech">{r.tech}</p>
+            <p class="fig"><strong>{r.figure}</strong>{r.what}</p>
+            <p class="tech">Built with {r.tech}</p>
             <span class="go">Try the demo</span>
           </a>
         ))}
@@ -59,13 +61,13 @@ const results = [
         <h2>Experience</h2>
         <h3>Research Assistant</h3>
         <p class="tech">Arizona State University, with Dr. Yi Zheng. July 2026 to now.</p>
-        <p>Testing AutoIRT on 5 million real answers. First-author paper in preparation.</p>
+        <p>Testing whether AI can judge how hard exam questions are, using 5 million real answers. I’m writing the paper as first author.</p>
         <h3>Full Stack Engineer Trainee</h3>
         <p class="tech">ArcelorMittal Nippon Steel India. December 2023 to August 2024.</p>
-        <p>Built the laytime calculator, with approvals, port cost splits and reports.</p>
+        <p>Built a web app that works out what late ships cost, with approvals and reports.</p>
         <h3>NLP/ML Intern</h3>
         <p class="tech">ArcelorMittal Nippon Steel India. May to June 2023.</p>
-        <p>Helped build a support chatbot, using more than 5,000 past tickets.</p>
+        <p>Helped build an internal support chatbot, using more than 5,000 past help requests.</p>
       </section>
       <section>
         <h2>Education</h2>
