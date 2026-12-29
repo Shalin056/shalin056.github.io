@@ -2,6 +2,7 @@
 import '@fontsource-variable/lexend';
 import '../styles/site.css';
 import Library from '../components/Library.tsx';
+import { drawings, gallery } from '../data/drawings.ts';
 import { email, github, linkedin, tools } from '../data/about.ts';
 ---
 <!doctype html>
@@ -36,9 +37,21 @@ import { email, github, linkedin, tools } from '../data/about.ts';
         <h2>About</h2>
         <p class="lead">I like the part of machine learning that comes after the first good number: checking whether it’s real, explaining why it works, and putting it somewhere people can use it.</p>
         <p>I’m a research assistant at ASU with Dr. Yi Zheng, testing AutoIRT on 5 million real answers. My M.S. is in Data Science, Analytics and Engineering (4.0 GPA). I live in Redmond, Washington.</p>
-        <p>I also draw, in graphite and ink, which is why there are pencils on the shelf. <a href="https://shalin-portfolio.pages.dev">See the drawings</a></p>
       </div>
       <dl>{tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Certifications</dt><dd>Oracle Cloud Data Science Professional and Generative AI Professional (2025)</dd></div></dl>
+    </section>
+    <section class="band" id="drawings">
+      <div class="arthead"><h2>I also draw</h2><p>That’s why there are pencils on the shelf. <a href={gallery}>See all my drawings</a></p></div>
+      <ul class="art">
+        {drawings.map((d) => (
+          <li style={`--r:${(d.w / d.h).toFixed(3)}`}>
+            <a href={`${gallery}/work/${d.slug}/`}>
+              <img src={`/art/${d.slug}.webp`} width={d.w} height={d.h} alt={d.alt} loading="lazy" />
+              <b>{d.title}</b><span>{d.medium}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   </main>
   <footer class="band">

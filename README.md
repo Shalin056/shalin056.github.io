@@ -33,6 +33,7 @@ npm run build    # static site in dist/
 - `src/lib/`: the maths, with tests
 - `src/data/projects.ts`: the books; a new entry also needs its demo listed in `Library.tsx`
 - `src/data/stories.ts`: the problem, the work and the lesson for each project
+- `src/data/drawings.ts`: the drawings strip; images are in `public/art/`
 - `src/styles/site.css`: the theme colours are at the top
 - `scripts/layout-audit.js`: checks many screen sizes for overflow, overlap and tiny text
 - `scripts/export_data.py`: rebuilds the demo data from local copies of the project repos
