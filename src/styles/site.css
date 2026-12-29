@@ -163,6 +163,9 @@ footer{display:grid;gap:1.5rem}footer a:not(.btn){padding:.625rem .375rem}
 .cv main{display:grid;gap:1.125rem;padding-block:1.25rem 3.5rem}.cvbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;max-width:max(60rem,64vw);margin-inline:auto}.cv h1{font-size:clamp(1.625rem,2.6vw,2.125rem)}
 .frame{width:100%;max-width:max(60rem,64vw);margin-inline:auto;overflow:auto;border-radius:.375rem;background:#fff}
 .sheet{position:relative;width:100%}.zoomed .sheet{width:max(62.5rem,150%)}.sheet img{display:block;width:100%;height:auto}.sheet a{position:absolute;border-radius:.1875rem}
+/* Touch screens use the phone's own two-finger zoom, so nothing here may scroll or stick on its own. */
+.pinch{display:none}
+@media(hover:none) and (pointer:coarse){#zoom{display:none}.pinch{display:block;color:var(--soft)}.cv .top{position:static}.cv .frame{overflow:visible}}
 @media print{.cv .top,.cv .cvbar{display:none}.cv main{padding:0}
 @page{margin:12mm}:root{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#000;--soft:#333}
 .medal{color:#000}body.summary{font-size:9.25pt;line-height:1.33}.summary .lead{font-size:11pt;max-width:none}.summary .facts h3:not(h2+h3){margin-top:9px}.summary .top,.summary .row,.go,.skip{display:none!important}.summary main{padding:0;gap:18px}.summary h1{font-size:22pt}.summary h2{font-size:13pt;margin-bottom:6px}.summary h3{font-size:10.5pt}.summary .tech,.facts dd{font-size:9.5pt}
