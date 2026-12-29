@@ -1,0 +1,83 @@
+---
+import { existsSync } from 'node:fs';
+import '@fontsource-variable/lexend';
+import '../styles/site.css';
+import { email, github, linkedin, resume, tools } from '../data/about.ts';
+const hasResume = existsSync(`public/${resume}`);
+const results = [
+  { id: 'autoirt', hue: 'yellow', figure: '35–40%', what: 'less error', text: 'Research on a method that estimates how hard test questions are. I traced its bias to one step.', tech: 'Python, SciPy, AutoGluon' },
+  { id: 'youtube', hue: 'red', figure: '5 of 5', what: 'new countries', text: 'Predicts which trending videos become hits. It beat the baseline in every country, with nothing re-tuned.', tech: 'XGBoost, SHAP, FastAPI' },
+  { id: 'laytime', hue: 'orange', figure: '30%', what: 'less manual work', text: 'A web app for a steel company that works out who pays when a ship is late.', tech: 'React, Django REST, PostgreSQL' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Shalin Bhavsar in 60 seconds</title>
+  <meta name="description" content="Data scientist and ML engineer looking for new-grad roles: best results, experience, education and tools on one page." />
+  <meta property="og:title" content="Shalin Bhavsar in 60 seconds" />
+  <meta property="og:description" content="Best results, experience, education and tools on one page." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="summary">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="name" href="/">Shalin Bhavsar</a>
+    <nav aria-label="Main"><a href="/#projects">Projects</a><a class="btn" href={email}>Email<span>&nbsp;me</span></a></nav>
+  </header>
+  <main id="main" class="band">
+    <div class="who">
+      <div>
+        <p class="paper pname">Shalin Bhavsar</p>
+        <h1>Data scientist and ML engineer</h1>
+        <p class="lead">Looking for new-grad roles in data science, ML and software engineering. Based in Redmond, Washington.</p>
+      </div>
+      <div class="row">
+        {hasResume && <a class="btn" href={`/${resume}`} download>Download résumé (PDF)</a>}
+        <a class="btn quiet" href={linkedin}>LinkedIn</a><a class="btn quiet" href={github}>GitHub</a>
+      </div>
+      <p class="paper">shalin03bhavsar@gmail.com, linkedin.com/in/shalinbhavsar, github.com/Shalin056</p>
+    </div>
+    <section>
+      <h2>Best results</h2>
+      <div class="best">
+        {results.map((r) => (
+          <a href={`/#${r.id}`} data-hue={r.hue}>
+            <p class="fig"><strong>{r.figure}</strong>{r.what}</p>
+            <p>{r.text}</p>
+            <p class="tech">{r.tech}</p>
+            <span class="go">Try the demo</span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <div class="facts">
+      <section>
+        <h2>Experience</h2>
+        <h3>Research Assistant</h3>
+        <p class="tech">Arizona State University, with Dr. Yi Zheng. Current.</p>
+        <p>Testing AutoIRT on 5 million real answers. First-author paper in preparation.</p>
+        <h3>Full Stack Engineer Trainee</h3>
+        <p class="tech">ArcelorMittal Nippon Steel India. December 2023 to June 2024.</p>
+        <p>Built the laytime calculator, with approvals, port cost splits and reports.</p>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <h3>M.S. Data Science, Analytics and Engineering</h3>
+        <p class="tech">Arizona State University. 4.0 GPA.</p>
+        <h3>B.Tech Computer Engineering</h3>
+        <p class="tech">CGPIT, Uka Tarsadia University</p>
+        <h3>Certifications</h3>
+        <p class="tech">Oracle Cloud Data Science Professional and Generative AI Professional (2025)</p>
+      </section>
+      <section>
+        <h2>Tools</h2>
+        <dl>{tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

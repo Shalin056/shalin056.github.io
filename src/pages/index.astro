@@ -2,14 +2,7 @@
 import '@fontsource-variable/lexend';
 import '../styles/site.css';
 import Library from '../components/Library.tsx';
-const email = 'mailto:shalin03bhavsar@gmail.com';
-const tools = [
-  ['Modeling', 'scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow/Keras, SHAP'],
-  ['Language models', 'FinBERT, LangChain, LangGraph, spaCy, NLTK'],
-  ['Statistics', 'Item response theory, Monte Carlo simulation, A/B testing, time-series validation'],
-  ['Engineering', 'Python, SQL, R, Java, JavaScript, Django, React, FastAPI, Docker'],
-  ['Data and cloud', 'PySpark, DuckDB, BigQuery, PostgreSQL, AWS, Oracle Cloud, Tableau'],
-];
+import { email, github, linkedin, tools } from '../data/about.ts';
 ---
 <!doctype html>
 <html lang="en">
@@ -34,7 +27,7 @@ const tools = [
       <h1>I build models I can defend.</h1>
       <div>
         <p class="lead">I’m Shalin, a data scientist and ML engineer with a master’s from Arizona State University. I’m looking for new-grad roles in data science, ML and software engineering.</p>
-        <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn quiet" href="https://github.com/Shalin056">GitHub</a><a class="btn quiet" href="https://linkedin.com/in/shalinbhavsar">LinkedIn</a></div>
+        <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn quiet" href="/summary/">Me in 60 seconds</a><a class="btn quiet" href={github}>GitHub</a><a class="btn quiet" href={linkedin}>LinkedIn</a></div>
       </div>
     </div>
     <Library client:load />
@@ -50,7 +43,7 @@ const tools = [
   </main>
   <footer class="band">
     <h2>Hiring for data science or ML?</h2>
-    <div class="row"><a class="btn" href={email}>shalin03bhavsar@gmail.com</a><a href="https://linkedin.com/in/shalinbhavsar">LinkedIn</a><a href="https://github.com/Shalin056">GitHub</a></div>
+    <div class="row"><a class="btn" href={email}>shalin03bhavsar@gmail.com</a><a href="/summary/">Me in 60 seconds</a><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a></div>
   </footer>
 </body>
 </html>

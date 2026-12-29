@@ -26,6 +26,8 @@ npm run build    # static site in dist/
 ## Where things are
 
 - `src/pages/index.astro`: the page
+- `src/pages/summary.astro`: the 60-second page for recruiters. Its download button appears once `public/Shalin-Bhavsar-Resume.pdf` exists
+- `src/data/about.ts`: contact links and tools, shared by both pages
 - `src/components/`: `Library.tsx` is the shelf and the open book; the rest are one component per demo
 - `src/lib/`: the maths, with tests
 - `src/data/projects.ts`: the books; a new entry also needs its demo listed in `Library.tsx`
