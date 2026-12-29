@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { posterior, summary, nextItem, GRID } from './irt.ts';
 import { laytime } from './laytime.ts';
 import { questions } from '../data/questions.ts';
@@ -26,3 +27,11 @@ test('every question has a valid answer', () => questions.forEach((q) => assert.
 test('README worked example: 6.5 days used, $18,000 demurrage', () => { const r = laytime(base); near(r.used, 6.5); near(r.allowed, 5); near(r.amount, 18000); assert.equal(r.kind, 'demurrage'); });
 test('early finish earns despatch', () => { const r = laytime({ ...base, stages: [{ days: 4, percent: 100, counts: true }] }); assert.equal(r.kind, 'despatch'); near(r.amount, 6000); });
 test('exactly on time owes nothing', () => { const r = laytime({ ...base, stages: [{ days: 5, percent: 100, counts: true }] }); assert.equal(r.kind, 'even'); assert.equal(r.amount, 0); });
+
+test('visible text uses full words, not short forms like "I\u2019m"', () => {
+  const root = new URL('../', import.meta.url);
+  const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => /\.(tsx|ts|astro|json)$/.test(f) && !f.includes('.test.'));
+  assert.ok(files.length > 20);
+  const short = /[a-z]n[\u2019']t\b|\b(?:I|you|we|they|he|she|it|that|there|here|what|who|how|let)[\u2019'](?:m|re|ve|ll|d|s)\b/gi;
+  for (const f of files) assert.deepEqual(readFileSync(new URL(f.replaceAll('\\', '/'), root), 'utf8').match(short) ?? [], [], f);
+});

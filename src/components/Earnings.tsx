@@ -29,7 +29,7 @@ export default function Earnings() {
           <>
             <h4 ref={headRef} tabIndex={-1}>You got {you} of {calls.length}. The model got {model}.</h4>
             <p>With only seven, luck decides most of it. Over all {data.total.toLocaleString('en-US')} calls I tested, the model was right {data.modelRight}% of the time. Always guessing “better” gets {data.alwaysUp}%.</p>
-            <p>The edge is small but real, and I’d rather tell you that than oversell it.</p>
+            <p>The edge is small but real, and I would rather tell you that than oversell it.</p>
             <div className="row">
               <button type="button" className="btn" onClick={() => { setGuesses([]); go(0); }}>Play again</button>
             </div>

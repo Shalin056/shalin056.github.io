@@ -26,7 +26,7 @@ CALLS = {
         "Income from its properties slipped about 1%, hurt by exchange rates and unpaid bills in Colombia.",
         "Leaving out the business it sold in India, it now expects a slightly better year than before."]),
     ("AZO", "Q1 2025"): ("AutoZone", "Sells car parts", [
-        "Sales grew 2.1%, but profit per share didn’t.",
+        "Sales grew 2.1%, but profit per share did not.",
         "US stores open for over a year sold just 0.3% more. Stores abroad sold 13.7% more, before exchange rates.",
         "It warned that exchange rates could take about $4.90 off its yearly profit per share."]),
     ("CTSH", "Q1 2025"): ("Cognizant", "Runs and advises on computer systems for businesses", [
@@ -35,7 +35,7 @@ CALLS = {
         "It now expects more yearly profit per share, mainly thanks to exchange rates and having fewer shares."]),
     ("IBM", "Q1 2025"): ("IBM", "Business software, advice and very large computers", [
         "Two of its software businesses grew: automation by 15%, and Red Hat by 13%.",
-        "Sales of business advice didn’t grow.",
+        "Sales of business advice did not grow.",
         "It still expects to grow at least 5% this year, but said the economy could change quickly."]),
     ("ON", "Q4 2022"): ("onsemi", "Makes chips for cars and factories", [
         "Record yearly sales of $8.3 billion, up 24%. Sales of car chips grew 54% in the latest three months.",

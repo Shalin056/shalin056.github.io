@@ -15,6 +15,7 @@ const label = (href: string) => names[Object.keys(names).find((k) => href.includ
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Shalin Bhavsar’s résumé</title>
   <meta name="description" content="Read or download Shalin Bhavsar’s résumé." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
@@ -39,7 +40,7 @@ const label = (href: string) => names[Object.keys(names).find((k) => href.includ
           {page.links.map((l) => <a href={l.href} aria-label={label(l.href)} style={`left:${l.left}%;top:${l.top}%;width:${l.width}%;height:${l.height}%`} />)}
         </div>
       </div>
-    ) : <p>The résumé isn’t available here right now. Email me and I’ll send it.</p>}
+    ) : <p>The résumé is not available here right now. Email me and I will send it.</p>}
   </main>
   <script>
     const button = document.getElementById('zoom'), frame = document.getElementById('frame');

@@ -11,10 +11,11 @@ import { email, github, linkedin, tools } from '../data/about.ts';
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Shalin Bhavsar, data scientist and ML engineer</title>
-  <meta name="description" content="Data scientist and ML engineer. Seven projects on a shelf, explained in plain words, each with a demo you can try." />
-  <meta property="og:title" content="Shalin Bhavsar, data scientist and ML engineer" />
-  <meta property="og:description" content="I build AI, then check it’s telling the truth. Try my projects here." />
+  <title>Shalin Bhavsar, data scientist and machine learning engineer</title>
+  <meta name="description" content="Data scientist and machine learning engineer. Seven projects on a shelf, explained in plain words, each with a demo you can try." />
+  <meta property="og:title" content="Shalin Bhavsar, data scientist and machine learning engineer" />
+  <meta property="og:description" content="I build AI, then check it is telling the truth. Try my projects here." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
@@ -26,9 +27,9 @@ import { email, github, linkedin, tools } from '../data/about.ts';
   </header>
   <main id="main">
     <div class="band hero">
-      <h1>I build AI, then check it’s telling the truth.</h1>
+      <h1>I build AI, then check it is telling the truth.</h1>
       <div>
-        <p class="lead">I’m Shalin. I teach computers to find patterns and make predictions, and I test them before anyone relies on them. I have a master’s in data science from Arizona State University, and I’m looking for a new-grad role in data science, machine learning or software engineering.</p>
+        <p class="lead">I am Shalin. I teach computers to find patterns and make predictions, and I test them before anyone relies on them. I have a master’s in data science from Arizona State University, and I am looking for a new graduate role in data science, machine learning or software engineering.</p>
         <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn quiet" href="/summary/">Me in 60 seconds</a><a class="btn quiet" href={github}>GitHub</a><a class="btn quiet" href={linkedin}>LinkedIn</a></div>
       </div>
     </div>
@@ -36,8 +37,8 @@ import { email, github, linkedin, tools } from '../data/about.ts';
     <section class="band about" id="about">
       <div>
         <h2>About</h2>
-        <p class="lead">Getting a good-looking result is the easy part. I like what comes next: checking whether it’s real, explaining it in plain words, and turning it into something people can use.</p>
-        <p>I’m a research assistant at Arizona State University with Dr. Yi Zheng, testing whether AI can judge how hard an exam question is. Before that, I built an app for a steel company in India that works out what late ships cost. I finished my master’s with a 4.0 GPA, and I live in Redmond, Washington.</p>
+        <p class="lead">Getting a good-looking result is the easy part. I like what comes next: checking whether it is real, explaining it in plain words, and turning it into something people can use.</p>
+        <p>I am a research assistant at Arizona State University with Dr. Yi Zheng, testing whether AI can judge how hard an exam question is. Before that, I built an app for a steel company in India that works out what late ships cost. I finished my master’s with distinction and the top grade, 4.0 out of 4.0. I live in Redmond, Washington.</p>
       </div>
       <dl>{tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>
@@ -53,15 +54,15 @@ import { email, github, linkedin, tools } from '../data/about.ts';
         <div>
           <h3>Degrees and awards</h3>
           <ul>
-            <li><b>Master’s in Data Science, Analytics and Engineering</b><span>Arizona State University, May 2026</span><p>4.0 GPA, the top grade.</p></li>
-            <li><b>Bachelor’s in Computer Engineering</b><span>Uka Tarsadia University, India, June 2024</span><p><strong class="medal">Gold medal for ranking first in my class.</strong> First Class Distinction, with 9.71 out of 10.</p></li>
-            <li><b>Top Ranker 2023</b><span>Dewang Mehta Foundation Trust, August 2023</span><p>A Certificate of Excellence, awarded in my third year of computer engineering.</p></li>
+            <li><b>Master’s in Data Science, Analytics and Engineering</b><span>Arizona State University, May 2026</span><p>Graduated with distinction, with the top grade: 4.0 out of 4.0.</p></li>
+            <li><b>Bachelor’s in Computer Engineering</b><span>Uka Tarsadia University, India, June 2024</span><p><strong class="medal">Arvind Jivan Gold Medal, for the highest grades in the class of 2024.</strong> First Class Distinction, with 9.71 out of 10.</p></li>
+            <li><b>Top Ranker 2023</b><span>Dewang Mehta Foundation Trust, August 2023</span><p>A Certificate of Excellence for the top academic rank in computer engineering, in my third year.</p></li>
           </ul>
         </div>
       </div>
     </section>
     <section class="band" id="drawings">
-      <div class="arthead"><h2>I also draw</h2><p>That’s why there are pencils on the shelf. <a href={gallery}>See all my drawings</a></p></div>
+      <div class="arthead"><h2>I also draw</h2><p>That is why there are pencils on the shelf. <a href={gallery}>See all my drawings</a></p></div>
       <ul class="art">
         {drawings.map((d) => (
           <li style={`--r:${(d.w / d.h).toFixed(3)}`}>
@@ -75,7 +76,7 @@ import { email, github, linkedin, tools } from '../data/about.ts';
     </section>
   </main>
   <footer class="band">
-    <h2>Hiring? I’d love to talk.</h2>
+    <h2>Hiring? I would love to talk.</h2>
     <div class="row"><a class="btn" href={email}>shalin03bhavsar@gmail.com</a><a href="/summary/">Me in 60 seconds</a><a href="/resume/">Résumé</a><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a></div>
   </footer>
 </body>

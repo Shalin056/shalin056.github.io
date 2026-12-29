@@ -1,0 +1,10 @@
+# Suggests updates once a month, as pull requests. Nothing is merged by itself.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups: { packages: { patterns: ['*'] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

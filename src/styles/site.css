@@ -167,7 +167,7 @@ footer{display:grid;gap:1.5rem}footer a:not(.btn){padding:.625rem .375rem}
 @media(hover:none) and (pointer:coarse){#zoom{display:none}.cv .top{position:static}.cv .frame{overflow:visible}}
 @media print{.cv .top,.cv .cvbar{display:none}.cv main{padding:0}
 @page{margin:12mm}:root{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#000;--soft:#333}
-.medal{color:#000}body.summary{font-size:9.25pt;line-height:1.33}.summary .lead{font-size:11pt;max-width:none}.summary .facts h3:not(h2+h3){margin-top:9px}.summary .top,.summary .row,.go,.skip{display:none!important}.summary main{padding:0;gap:18px}.summary h1{font-size:22pt}.summary h2{font-size:13pt;margin-bottom:6px}.summary h3{font-size:10.5pt}.summary .tech,.facts dd{font-size:9.5pt}
+.medal{color:#000}body.summary{font-size:9pt;line-height:1.3}.summary .lead{font-size:11pt;max-width:none}.summary .facts h3:not(h2+h3){margin-top:9px}.summary .top,.summary .row,.go,.skip{display:none!important}.summary main{padding:0;gap:14px}.summary h1{font-size:22pt}.summary h2{font-size:13pt;margin-bottom:6px}.summary h3{font-size:10.5pt}.summary .tech,.facts dd{font-size:9.5pt}
 .paper{display:block;flex:1 1 100%}.pname{font-size:24pt;font-weight:500;line-height:1.2}.summary h1{font-size:14pt!important}.who{gap:8px}.best,.facts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px}.best a{padding:12px;border:1px solid #888;break-inside:avoid}.best h3{font-size:11pt}.best .fig{margin:0;font-size:9.5pt}.best .fig strong{color:#000;font-size:15pt}.facts{gap:14px 20px}.facts section{gap:2px}
 }
 @media(hover:hover){

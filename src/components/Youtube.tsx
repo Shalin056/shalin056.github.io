@@ -23,7 +23,7 @@ export default function Youtube() {
         <div className="read">
           <p className="huge" aria-live="polite"><strong>{right}</strong> times out of 100, it picks the hit</p>
           <ul className="legend">
-            <li><i className="both" />{base} you’d get from the topic alone, such as music or gaming</li>
+            <li><i className="both" />{base} you would get from the topic alone, such as music or gaming</li>
             <li><i className="extra" />{right - base} more thanks to my model</li>
             <li><i className="missed" />{100 - right} it gets wrong</li>
           </ul>

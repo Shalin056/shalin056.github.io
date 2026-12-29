@@ -35,7 +35,7 @@ function useEased(target: number[]) {
 function reading(mean: number) {
   if (mean > 0.9) return { text: 'You have a sharp eye for data. See if you can beat my stock model.', href: '#earnings', label: 'Open Stock Moves' };
   if (mean > -0.4) return { text: 'You have a good eye for data. Next, see how AI spots a hit video.', href: '#youtube', label: 'Open YouTube Hits' };
-  return { text: 'That’s fine, these were tricky. Try the late ship next. It’s just sliders.', href: '#laytime', label: 'Open Late Ships' };
+  return { text: 'That is fine, these were tricky. Try the late ship next. It is just sliders.', href: '#laytime', label: 'Open Late Ships' };
 }
 
 export default function Quiz() {

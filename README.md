@@ -34,7 +34,7 @@ Every change to `main` is tested, built and published by GitHub (`.github/workfl
 - `src/pages/resume.astro`: the résumé viewer. To update the résumé, run `python scripts/build_resume.py path/to/resume.pdf`
 - `src/data/about.ts`: contact links and tools, shared by both pages
 - `src/components/`: `Library.tsx` is the shelf and the open book; the rest are one component per demo
-- `src/lib/`: the maths, with tests
+- `src/lib/`: the math, with tests
 - `src/data/projects.ts`: the books; a new entry also needs its demo listed in `Library.tsx`
 - `src/data/certificates.ts`: certificates, with links to verify them
 - `src/data/stories.ts`: the problem, the work and the lesson for each project

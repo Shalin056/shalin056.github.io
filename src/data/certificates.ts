@@ -1,7 +1,7 @@
 export type Certificate = { name: string; from: string; what: string; verify?: string };
 const claude = 'https://academy.claude.com/verify/';
 
-// Names and dates come from the certificates themselves. Google's comes from the GitHub profile, which gives no date.
+// Names and dates come from the certificates themselves, and Google's from LinkedIn.
 export const exams: Certificate[] = [
   { name: 'Data Science Professional', from: 'Oracle, October 2025', what: 'Building AI models and running them online.' },
   { name: 'Generative AI Professional', from: 'Oracle, October 2025', what: 'Working with AI that writes and answers questions.' },
@@ -14,6 +14,6 @@ export const courses: Certificate[] = [
   { name: 'Claude Code 101', from: 'Claude Academy, December 2026', what: 'The basics of the same tool.', verify: claude + '4f2498e92f44ee2d1810ea8126889c86' },
   { name: 'Introduction to Claude Cowork', from: 'Claude Academy, December 2026', what: 'Handing everyday office tasks to AI.', verify: claude + '142207d1c4e91dbb375337d0f3a0a999' },
   { name: 'Claude 101', from: 'Claude Academy, December 2026', what: 'Using an AI assistant well.', verify: claude + '5ffcdcfa7e47eb607f5ce60c6687420d' },
-  { name: 'Cloud Foundations', from: 'AWS Academy, September 2023', what: 'A 20-hour course on running software on Amazon’s computers.', verify: 'https://www.credly.com/go/QuBKoYHR' },
-  { name: 'Computing Foundations', from: 'Google Cloud', what: 'The basics of computing and the cloud.' },
+  { name: 'AWS Academy Cloud Foundations', from: 'AWS Academy, September 2023', what: 'A 20-hour course on running software on Amazon’s computers.', verify: 'https://www.credly.com/go/QuBKoYHR' },
+  { name: 'Cloud Computing Fundamentals', from: 'Google, November 2026', what: 'What the cloud is and why companies use it. Part of Google Cloud Computing Foundations.' },
 ];

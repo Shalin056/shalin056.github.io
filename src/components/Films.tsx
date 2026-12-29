@@ -38,7 +38,7 @@ export default function Films() {
   const showing = open && query.trim() !== '';
   const choose = (i: number) => { setFilm(i); setQuery(''); setOpen(false); };
 
-  if (failed) return <div className="films"><p>The film list didn’t load. Check your connection and try again.</p><button type="button" className="btn" onClick={load}>Try again</button></div>;
+  if (failed) return <div className="films"><p>The film list did not load. Check your connection and try again.</p><button type="button" className="btn" onClick={load}>Try again</button></div>;
   if (!data) return <div className="films loading" role="status">Loading films…</div>;
 
   const onKey = (e: React.KeyboardEvent) => {
