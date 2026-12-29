@@ -28,6 +28,7 @@ npm run build    # static site in dist/
 - `src/lib/`: the maths, with tests
 - `src/data/projects.ts`: the project list; add an entry to add a project
 - `src/styles/site.css`: the theme colours are on the first line
+- `scripts/layout-audit.js`: checks many screen sizes for overflow, overlap and tiny text
 - `scripts/export_data.py`: rebuilds the demo data from local copies of the project repos
 
 ## What is real and what is illustrative

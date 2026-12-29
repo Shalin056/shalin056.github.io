@@ -3,7 +3,7 @@ import { GRID, nextItem, posterior, summary, type Answer } from '../lib/irt.ts';
 import { questions } from '../data/questions.ts';
 
 const TOTAL = 5;
-const W = 640, H = 250, BASE = 206;
+const W = 640, H = 218, BASE = 206;
 const x = (t: number) => 24 + ((t + 3) / 6) * (W - 48);
 const y = (d: number) => BASE - Math.min(d / 0.8, 1) * 196;
 
@@ -90,9 +90,8 @@ export default function Quiz() {
         {given.map((g) => (
           <circle key={g.index} cx={x(questions[g.index].b)} cy={BASE} r="6" className={g.correct ? 'hit' : 'miss'} />
         ))}
-        <text x="24" y={H - 12}>New to data</text>
-        <text x={W - 24} y={H - 12} textAnchor="end">Lives in data</text>
       </svg>
+      <p className="ends"><span>New to data</span><span>Lives in data</span></p>
 
       {done ? (
         <div className="card">

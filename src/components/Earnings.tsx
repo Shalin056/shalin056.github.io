@@ -62,14 +62,14 @@ export default function Earnings() {
         )}
       </div>
       <figure className="moves">
-        <figcaption>Stock move against the S&amp;P 500, three days after each call</figcaption>
+        <figcaption>Stock move against the S&amp;P 500, in %, three days after each call</figcaption>
         <div className="cols">
           {calls.map((k, i) => {
             const open = i < guesses.length, h = open ? (Math.abs(k.move) / TOP) * 100 : 0;
             return (
               <div key={k.ticker} className={i === at ? 'now' : ''}>
-                <div className="up">{open && beat(k) && <span>{signed(k.move)}</span>}<i style={{ height: beat(k) ? `${h}%` : 0 }} />{!open && <b aria-hidden="true">?</b>}</div>
-                <div className="down"><i style={{ height: beat(k) ? 0 : `${h}%` }} />{open && !beat(k) && <span>{signed(k.move)}</span>}</div>
+                <div className="up">{open && beat(k) && <span>{signed(k.move).slice(0, -1)}</span>}<i style={{ height: beat(k) ? `${h}%` : 0 }} />{!open && <b aria-hidden="true">?</b>}</div>
+                <div className="down"><i style={{ height: beat(k) ? 0 : `${h}%` }} />{open && !beat(k) && <span>{signed(k.move).slice(0, -1)}</span>}</div>
                 <strong>{k.ticker}</strong>
               </div>
             );

@@ -22,19 +22,19 @@ const tools = [
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Shalin Bhavsar, data scientist and ML engineer</title>
   <meta name="description" content="Data scientist and ML engineer. Try the work: an adaptive quiz, a shipping calculator, and projects shown next to their baselines." />
   <meta property="og:title" content="Shalin Bhavsar, data scientist and ML engineer" />
   <meta property="og:description" content="I build models I can defend. Try them here." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="name" href="#main">Shalin Bhavsar</a>
-    <nav aria-label="Main"><a href="#demos">Demos</a><a href="#work">Work</a><a href="#about">About</a><a class="btn" href={email}>Email me</a></nav>
+    <nav aria-label="Main"><a href="#demos">Demos</a><a href="#work">Work</a><a href="#about">About</a><a class="btn" href={email}>Email<span>&nbsp;me</span></a></nav>
   </header>
   <main id="main">
     <div class="band hero">
@@ -79,7 +79,7 @@ const tools = [
         <h2>About</h2>
         <p class="lead">I like the part of machine learning that comes after the first good number: checking whether it’s real, explaining why it works, and putting it somewhere people can use it.</p>
         <p>I’m a research assistant at ASU with Dr. Yi Zheng, testing AutoIRT on 5 million real answers. My M.S. is in Data Science, Analytics and Engineering (4.0 GPA). I live in Redmond, Washington.</p>
-        <p>I also draw, in graphite and ink. This site borrows the method: faint grey-blue lines for what’s uncertain, solid electric blue for what’s settled. <a href="https://shalin-portfolio.pages.dev">See the drawings</a></p>
+        <p>I also draw, in graphite and ink. This site borrows the method: faint grey-blue lines for what’s uncertain, solid cyan for what’s settled. <a href="https://shalin-portfolio.pages.dev">See the drawings</a></p>
       </div>
       <dl>{tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Certifications</dt><dd>Oracle Cloud Data Science Professional and Generative AI Professional (2025)</dd></div></dl>
     </section>

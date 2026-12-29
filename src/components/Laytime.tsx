@@ -60,7 +60,7 @@ export default function Laytime() {
               ))}
             </g>
           )}
-          <path d="M552 300V196H640V300Z" className="ink" />
+          <path d="M552 300V196H640V300Z" className="c2" />
           <path d="M574 196V54M610 196V54M574 196L610 150L574 104L610 58M592 54L440 74M592 54V28L440 74M592 28L640 62" className="crane" />
           <path d="M470 71V118" className="crane" />
           <rect x="452" y="118" width="36" height="22" className="box red" />
