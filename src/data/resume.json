@@ -1,0 +1,34 @@
+{
+  "width": 1900,
+  "height": 2688,
+  "links": [
+    {
+      "href": "mailto:shalin03bhavsar@gmail.com",
+      "left": 34.07,
+      "top": 5.85,
+      "width": 20.81,
+      "height": 1.68
+    },
+    {
+      "href": "https://linkedin.com/in/shalinbhavsar/",
+      "left": 55.95,
+      "top": 5.85,
+      "width": 22.0,
+      "height": 1.68
+    },
+    {
+      "href": "https://github.com/Shalin056/",
+      "left": 79.47,
+      "top": 5.85,
+      "width": 16.33,
+      "height": 1.68
+    },
+    {
+      "href": "https://earning-intelligence.streamlit.app",
+      "left": 36.83,
+      "top": 63.88,
+      "width": 7.47,
+      "height": 1.36
+    }
+  ]
+}

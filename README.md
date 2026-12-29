@@ -26,7 +26,8 @@ npm run build    # static site in dist/
 ## Where things are
 
 - `src/pages/index.astro`: the page
-- `src/pages/summary.astro`: the 60-second page for recruiters. Its download button appears once `public/Shalin-Bhavsar-Resume.pdf` exists
+- `src/pages/summary.astro`: the 60-second page for recruiters.
+- `src/pages/resume.astro`: the résumé viewer. To update the résumé, run `python scripts/build_resume.py path/to/resume.pdf`
 - `src/data/about.ts`: contact links and tools, shared by both pages
 - `src/components/`: `Library.tsx` is the shelf and the open book; the rest are one component per demo
 - `src/lib/`: the maths, with tests
