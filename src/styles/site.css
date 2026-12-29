@@ -31,10 +31,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
 .wall{background:linear-gradient(var(--raised),var(--panel));padding-block:1.625rem 2.5rem}
 .hint{font-size:1.125rem;margin-bottom:.75rem}
 .shelf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,3fr)}.row-of-books{display:contents}
-.slot{position:relative;perspective:50rem;perspective-origin:50% 100%;display:flex;align-items:flex-end;justify-content:center;height:max(20.625rem,17vw);padding:2.125rem .1875rem 0;border-bottom:1rem solid var(--steel);box-shadow:0 .75rem .875rem -.375rem #000a}
-.book{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:max(6.75rem,72%);padding:2.125rem 0;border:0;border-radius:.4375rem .4375rem .125rem .125rem;color:#000;transform:translateY(0) rotateX(0) scale(1);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.5,.5,1),filter .3s;animation:settle .7s cubic-bezier(.2,.9,.3,1.15) calc(var(--i)*70ms) backwards}
+.slot{position:relative;perspective:70rem;perspective-origin:50% 0;display:flex;align-items:flex-end;justify-content:center;height:max(22rem,18vw);padding:2.125rem .1875rem 0;border-bottom:1rem solid var(--steel);box-shadow:0 .75rem .875rem -.375rem #000a}
+.book{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:max(6.75rem,72%);padding:2.125rem 0;border:0;border-radius:.4375rem .4375rem .125rem .125rem;color:#000;transform:translateY(0) rotateX(0) scale(1);transform-origin:50% 100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.25,.5,1),border-radius .3s;animation:settle .7s cubic-bezier(.2,.9,.3,1.15) calc(var(--i)*70ms) backwards}
 .book::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#0006,#fff3 14%,transparent 32%,transparent 78%,#0005),linear-gradient(currentColor,currentColor) 0 1.25rem/100% .125rem no-repeat,linear-gradient(currentColor,currentColor) 0 1.625rem/100% .125rem no-repeat,linear-gradient(currentColor,currentColor) 0 calc(100% - 1.375rem)/100% .3125rem no-repeat;opacity:.65}
-.book span{position:relative;writing-mode:vertical-rl;font-size:max(1.25rem,1vw);font-weight:500;line-height:1.2;white-space:nowrap}
+.book span{position:relative;writing-mode:vertical-rl;font-size:max(1.5rem,1.2vw);font-weight:500;line-height:1.2;white-space:nowrap}
 .yellow{background:var(--yellow)}.red{background:var(--red)}.orange{background:var(--orange)}.white{background:#fff}.steel{background:var(--steel);color:#fff}.pale{background:var(--pale)}.deep{background:#33425a;color:#fff}
 .book[aria-selected=true]{transform:translateY(-1.5rem) rotateX(-9deg) scale(1)}
 .book[aria-selected=true]::after{content:'';position:absolute;left:0;right:0;top:100%;height:1.5rem;background:linear-gradient(#000c,#0006)}
@@ -43,9 +43,11 @@ button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
 
 .cup svg{display:block;width:min(5.375rem,86%);height:auto;overflow:visible}.pencils{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 
-/* the closed pages, seen from above between the two covers when a book tilts forward */
-.book i{position:absolute;left:0;right:0;bottom:calc(100% - .0625rem);height:1.125rem;background:linear-gradient(0deg,#0007,transparent 45%),repeating-linear-gradient(90deg,#fbf6ea 0 .125rem,#cfc4aa .125rem .1875rem);background-color:inherit;background-size:100% 100%,calc(100% - .75rem) 100%;background-position:50% 0;background-repeat:no-repeat;clip-path:polygon(.5rem 0,calc(100% - .5rem) 0,100% 100%,0 100%);transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.book[aria-selected=true] i{transform:scaleY(.6)}.book[aria-selected=true]{border-top-left-radius:.125rem;border-top-right-radius:.125rem}
+/* The top of the book: a real face lying back from the top edge, so tilting the book brings it into view.
+   Covers at the sides and spine at the front in the colour of the book, aged paper between them. */
+.book i{position:absolute;left:0;right:0;bottom:100%;height:7.5rem;background-color:inherit;background-image:linear-gradient(0deg,#0000 80%,#0005);border-radius:.125rem .125rem 0 0;transform:rotateX(90deg);transform-origin:50% 100%;opacity:0;transition:opacity .12s .1s}
+.book i::before{content:'';position:absolute;inset:0 .4375rem .5625rem;border-radius:0 0 50% 50%/0 0 1.375rem 1.375rem;background:linear-gradient(0deg,#2a1a0899,#2a1a0830 12%,#0000 32%),linear-gradient(90deg,#3a260c80,#0000 11% 89%,#3a260c80),repeating-linear-gradient(90deg,#7a5f3640 0 .03125rem,#0000 .03125rem .125rem),repeating-linear-gradient(90deg,#6b4f2a38 0 .0625rem,#0000 .0625rem .4375rem),linear-gradient(90deg,#dccba4,#efe4c8 35%,#e4d5b0 65%,#d6c398);box-shadow:inset 0 0 .1875rem #2a1a08}
+.book[aria-selected=true] i{opacity:1;transition-delay:0s}.book[aria-selected=true]{border-top-left-radius:.125rem;border-top-right-radius:.125rem}
 @keyframes settle{from{transform:translateY(-4.375rem) rotate(5deg)}}
 /* open book */
 .reading{padding-block:clamp(1.5rem,3vw,2.5rem) clamp(3rem,6vw,5.5rem)}
@@ -177,12 +179,11 @@ footer{display:grid;gap:1.5rem}footer a:not(.btn){padding:.625rem .375rem}
 .paper{display:block;flex:1 1 100%}.pname{font-size:24pt;font-weight:500;line-height:1.2}.summary h1{font-size:14pt!important}.who{gap:8px}.best,.facts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px}.best a{padding:12px;border:1px solid #888;break-inside:avoid}.best h3{font-size:11pt}.best .fig{margin:0;font-size:9.5pt}.best .fig strong{color:#000;font-size:15pt}.facts{gap:14px 20px}.facts section{gap:2px}
 }
 @media(hover:hover){
-.book:not([aria-selected=true]):hover{border-top-left-radius:.125rem;border-top-right-radius:.125rem}.book:not([aria-selected=true]):hover i{transform:scaleY(1)}
 .cup:hover .pencils{transform:translateY(-.75rem)}
 .art li:hover{transform:translateY(-.5rem) scale(1.03);z-index:1}.best a:hover{background:var(--raised);color:var(--ink)!important}
 a:not(.btn):hover{color:var(--hot)}.btn:hover{background:#fff;border-color:#fff}.btn.quiet:hover,.opts button:not([aria-pressed=true]):hover{background:var(--raised);border-color:var(--hot);color:var(--ink)}
 .options button:not([aria-disabled=true]):hover{background:var(--raised);border-color:var(--hot)}.rules [role=switch]:hover b{color:var(--hot)}
-.book:not([aria-selected=true]):hover{transform:translateY(0) rotateX(-16deg) scale(1.03);filter:brightness(1.1) drop-shadow(0 .875rem .75rem #000a);z-index:1}
+.slot:hover{z-index:1}.book:hover{transform:translateY(0) rotateX(-16deg);border-top-left-radius:.125rem;border-top-right-radius:.125rem}.book:hover i{opacity:1;transition-delay:0s}.book[aria-selected=true]:hover{transform:translateY(-1.5rem) rotateX(-16deg)}
 }
 /* The demo adapts to the page it is printed on, not to the window. */
 @container demo (max-width:700px){
@@ -198,13 +199,13 @@ a:not(.btn):hover{color:var(--hot)}.btn:hover{background:#fff;border-color:#fff}
 @media(max-width:1080px){.open{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:1fr 1fr;gap:1.625rem 2.75rem;background:var(--raised)}.demo{background:none}.cover{inset:0}}
 @media(max-width:860px){.best,.facts,.certs{grid-template-columns:minmax(0,1fr)}.story>div{grid-template-columns:minmax(0,1fr)}.hero,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){body{font-size:1rem}.info{grid-template-columns:minmax(0,1fr)}
-.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.slot{height:16rem;padding-top:1.875rem;border-bottom-width:.75rem}.book{max-width:none;padding:1.875rem 0}.book span{font-size:.9375rem}.slot{padding-inline:.5rem}.cup svg{width:4rem}
+.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.slot{height:19rem;padding-top:1.875rem;border-bottom-width:.75rem}.book{max-width:none;padding:1.875rem 0}.book span{font-size:1.125rem}.slot{padding-inline:.5rem}.cup svg{width:4rem}
 nav{gap:0}nav a:not(.btn){padding:.625rem .5rem}nav .btn{margin-left:.25rem;padding:.375rem .875rem}.name{font-size:1.0625rem}dl div{grid-template-columns:1fr;gap:.125rem}.turn .btn{width:100%}}
 @media(max-width:400px){.name{font-size:.9375rem}nav a:not(.btn){padding:.625rem .3125rem;font-size:.9375rem}.top .btn span{display:none}}
 @media(max-width:350px){nav a:nth-child(2){display:none}h1{font-size:1.875rem}.info,.demo{padding:1.125rem .875rem}}
 @media(max-width:310px){footer .btn{padding-inline:.75rem;font-size:.9375rem;overflow-wrap:anywhere}nav a:first-child{display:none}}
 /* short screens, such as a phone on its side: nothing sticks over the content */
-@media(max-height:500px){html{scroll-padding-top:0}.top,.verdict,.count{position:static!important}.slot{height:16.875rem}.book span{font-size:.9375rem}}
+@media(max-height:500px){html{scroll-padding-top:0}.top,.verdict,.count{position:static!important}.slot{height:18rem}.book span{font-size:1.125rem}}
 /* phones, upright or on their side: smaller text, but buttons stay 44px tall, and the search box stays 16px so iPhones do not zoom in on it */
 @media screen and (max-width:640px),screen and (max-height:500px) and (pointer:coarse){html{font-size:84%}h1{font-size:1.875rem}h2{font-size:1.5rem}h3{font-size:1.375rem}h4{font-size:1.1875rem}.hint{font-size:1.0625rem}.art span,.tag,.cols span,.cols strong,.moves em,.note,.nerd,.scale small,.kind em,.noposter,.recs li>span:last-child,.rules small,.trust figcaption,.certs span{font-size:12px}
 .btn,nav .btn,.opts button,.check,.slider input{min-height:3.3125rem}.btn,.opts button{border-radius:1.6875rem}.search input{font-size:max(16px,1rem)}}
