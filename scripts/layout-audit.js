@@ -28,7 +28,7 @@ async function layoutAudit(sizes) {
         const svg = e.ownerSVGElement;
         const size = parseFloat(cs.fontSize) * (svg ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width : 1);
         if (size < 11.5) issues.add(`${state}: tiny ${size.toFixed(1)}px "${label}"`);
-        const box = e.closest('button,.btn,.verdict,.top,.up,.down,.info');
+        const box = e.closest('button,.btn,.verdict,.top,.up,.down,.info,.story section');
         for (const r of range.getClientRects()) {
           if (r.width < 1) continue;
           if (r.left < -1 || r.right > W + 1) issues.add(`${state}: off screen "${label}"`);

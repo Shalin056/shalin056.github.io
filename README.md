@@ -29,6 +29,7 @@ npm run build    # static site in dist/
 - `src/components/`: `Library.tsx` is the shelf and the open book; the rest are one component per demo
 - `src/lib/`: the maths, with tests
 - `src/data/projects.ts`: the books; a new entry also needs its demo listed in `Library.tsx`
+- `src/data/stories.ts`: the problem, the work and the lesson for each project
 - `src/styles/site.css`: the theme colours are at the top
 - `scripts/layout-audit.js`: checks many screen sizes for overflow, overlap and tiny text
 - `scripts/export_data.py`: rebuilds the demo data from local copies of the project repos

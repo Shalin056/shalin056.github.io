@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { projects } from '../data/projects.ts';
+import { stories } from '../data/stories.ts';
 import Quiz from './Quiz.tsx';
 import Youtube from './Youtube.tsx';
 import Earnings from './Earnings.tsx';
@@ -15,8 +16,10 @@ export default function Library() {
   const [turns, setTurns] = useState(0); // 0 until the visitor picks a book, so nothing animates on load
   const [cover, setCover] = useState(false);
   const page = useRef<HTMLDivElement>(null);
+  const story = useRef<HTMLHeadingElement>(null);
   const books = useRef<(HTMLButtonElement | null)[]>([]);
-  const p = projects[at], Demo = demos[p.id];
+  const p = projects[at], Demo = demos[p.id], s = stories[p.id];
+  const readStory = () => { story.current?.scrollIntoView({ block: 'start' }); story.current?.focus({ preventScroll: true }); };
 
   const open = (i: number, record = true) => {
     if (record) history.pushState(null, '', `#${projects[i].id}`);
@@ -88,6 +91,7 @@ export default function Library() {
                   <small>{p.compareNote}</small>
                 </div>
               )}
+              <button type="button" className="btn quiet" onClick={readStory}>Read the story</button>
               <p className="links">{p.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>
             </div>
           </div>
@@ -96,6 +100,14 @@ export default function Library() {
             <p className="intro">{p.demo.intro}</p>
             <Demo key={p.id} />
             <p className="note">{p.demo.note}</p>
+          </div>
+          <div className="story">
+            <h3 ref={story} tabIndex={-1}>The story behind it</h3>
+            <div>
+              <section><h4>The problem</h4><p>{s.problem}</p></section>
+              <section><h4>What I did</h4><ul>{s.did.map((d) => <li key={d}>{d}</li>)}</ul></section>
+              <section><h4>What I learned</h4><p>{s.learned}</p><p className="limit"><b>Worth knowing:</b> {s.limit}</p></section>
+            </div>
           </div>
         </div>
         <div className="turn">

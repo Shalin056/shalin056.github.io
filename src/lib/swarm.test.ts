@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gridPoints, random, score, start, step, SEARCHERS, STEPS } from './swarm.ts';
 import { projects } from '../data/projects.ts';
+import { stories } from '../data/stories.ts';
 import { countries } from '../data/countries.ts';
 
 const target = { x: 0.7, y: 0.3 };
@@ -27,6 +28,10 @@ test('swarm stays on the map, never loses ground and usually finds the target', 
 test('every project has a unique id and complete copy', () => {
   assert.equal(new Set(projects.map((p) => p.id)).size, projects.length);
   projects.forEach((p) => assert.ok(p.demo.title && p.demo.intro && p.links.length));
+});
+test('every project has a full story, and no story is left over', () => {
+  assert.deepEqual(Object.keys(stories).sort(), projects.map((p) => p.id).sort());
+  Object.values(stories).forEach((s) => assert.ok(s.problem && s.did.length === 3 && s.learned && s.limit));
 });
 test('US country figures match the project card', () => {
   assert.equal(countries[0].model, 0.718);
