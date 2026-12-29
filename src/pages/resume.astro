@@ -31,7 +31,6 @@ const label = (href: string) => names[Object.keys(names).find((k) => href.includ
     <div class="cvbar">
       <h1>Résumé</h1>
       {ready && <button type="button" class="btn quiet" id="zoom" aria-pressed="false">Zoom in</button>}
-      {ready && <p class="pinch">Pinch with two fingers to zoom.</p>}
     </div>
     {ready ? (
       <div class="frame" id="frame" role="region" aria-label="Résumé page" tabindex="0">
