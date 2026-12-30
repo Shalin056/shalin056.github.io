@@ -6,10 +6,9 @@ import Youtube from './Youtube.tsx';
 import Earnings from './Earnings.tsx';
 import Films from './Films.tsx';
 import Trust from './Trust.tsx';
-import Swarm from './Swarm.tsx';
 import Laytime from './Laytime.tsx';
 
-const demos: Record<string, ComponentType> = { autoirt: Quiz, youtube: Youtube, earnings: Earnings, memoirly: Films, datatrust: Trust, swarm: Swarm, laytime: Laytime };
+const demos: Record<string, ComponentType> = { autoirt: Quiz, youtube: Youtube, earnings: Earnings, memoirly: Films, datatrust: Trust, laytime: Laytime };
 
 export default function Library() {
   const [at, setAt] = useState(0);

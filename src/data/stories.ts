@@ -53,16 +53,6 @@ export const stories: Record<string, Story> = {
     learned: 'Popular does not mean trustworthy. About a third of the 5,000 probably are not datasets at all. A false warning also hurts someone’s name, so I would rather miss a problem than accuse unfairly.',
     limit: 'When it names where data came from, it is right about 76% of the time, and it finds about half of the cases. An AI assistant helped make the answer key for that test. The overall trust score is not built yet.',
   },
-  swarm: {
-    problem: 'Every new setting you try means teaching the AI program again, which is slow. Birds and wolves find food by searching together. Could copying them find good settings better than simply working through a list?',
-    did: [
-      'Built three searches: one that acts like birds, one like wolves, and one that mixes both.',
-      'Tried settings on a small share of the articles to save time, then taught the program properly with the best ones.',
-      'Compared them with two simple searches: working through a list, and picking at random.',
-    ],
-    learned: 'All five came out almost equal, because the program was already good before any tuning. Check how much there is to gain before reaching for the clever option.',
-    limit: 'These were small searches. A much longer one might show a clearer winner.',
-  },
   laytime: {
     problem: 'Staff worked out these payments by hand for every ship. It was slow, one wrong date changed the amount, and it was hard to see who had approved what.',
     did: [

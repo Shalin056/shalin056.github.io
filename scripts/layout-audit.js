@@ -53,7 +53,6 @@ async function layoutAudit(sizes) {
     for (let i = 0; i < 40 && !d.querySelector('.recs'); i++) await wait(100);
     for (const k of [0, 1, 2]) { $$('.methods button')[k].click(); await wait(60); audit(`films ${k + 1}`); }
     await book('datatrust'); $$('.rules .btn')[0].click(); await wait(400); audit('datatrust all');
-    await book('swarm'); await wait(3600); audit('swarm end');
     await book('laytime');
     const set = (id, x) => { const e = d.getElementById(id); Object.getOwnPropertyDescriptor(v.HTMLInputElement.prototype, 'value').set.call(e, x); e.dispatchEvent(new v.Event('input', { bubbles: true })); };
     d.querySelector('.check input').click(); set('cargo', 80000); set('unload', 9); set('wait', 6); set('rain', 4); await wait(300); audit('laytime max');

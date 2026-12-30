@@ -11,7 +11,6 @@ An interactive portfolio shaped like a bookshelf. Pick a project and its book op
 | Stock Moves | Visitor against the model on seven real earnings calls | [Earning-Intelligence](https://github.com/Shalin056/Earning-Intelligence) |
 | Movie Picks (Memoirly) | Film recommendations three ways, for 400 films | [MRS](https://github.com/Shalin056/MRS) |
 | DataTrust | Filters 5,000 Hugging Face datasets by five trust rules | [Datatrust](https://github.com/Shalin056/Datatrust) |
-| Swarm Search | A particle swarm against grid search on a map | [HybridSwarm_TextClassification](https://github.com/Shalin056/HybridSwarm_TextClassification) |
 | Late Ships (Laytime) | Works out demurrage and despatch live | [Industrial-Training](https://github.com/Shalin056/Industrial-Training) |
 
 ## Run it
@@ -47,7 +46,7 @@ Every change to `main` is tested, built and published by GitHub (`.github/workfl
 
 - The stock, film and dataset demos use exported results. Stock predictions are out of sample: the model had not seen those calls.
 - Earnings-call summaries are written in my own words from the transcripts.
-- YouTube scores are the published test results for each country. The swarm map is a simplified example, not the real tuning run.
+- YouTube scores are the published test results for each country.
 - Quiz difficulties are set by hand, and the ships and rates are made up. The laytime formula is the real app's.
 
 ## Credits
